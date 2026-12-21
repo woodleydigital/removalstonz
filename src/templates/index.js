@@ -191,16 +191,30 @@ export function hubTemplate(page) {
 </div>`;
 }
 
+/**
+ * Split off a leading answer block so it renders directly under the lede,
+ * ahead of the byline and contents list. On a phone those two pushed the
+ * answer below the first screen; audit.mjs guards the order.
+ */
+function answerFirst(page) {
+  const [first, ...rest] = page.blocks;
+  return first && first.type === 'answer'
+    ? { answer: renderBlock(first, page), rest }
+    : { answer: '', rest: page.blocks };
+}
+
 /** Service page — offer, audience, process, limitations, evidence, next step. */
 export function serviceTemplate(page) {
+  const { answer, rest } = answerFirst(page);
   return `
 <div class="wrap section">
   <div>
     <div class="prose">
       <h1>${esc(page.h1)}</h1>
       ${page.lede ? `<p class="lede">${inline(page.lede)}</p>` : ''}
+      ${answer}
       ${meta(page)}
-      ${renderBlocks(page.blocks, page)}
+      ${renderBlocks(rest, page)}
       ${faqBlock(page.faqs)}
       ${nextSteps(page.next)}
     </div>
@@ -213,14 +227,16 @@ export function serviceTemplate(page) {
 
 /** Guide — answer-first, task-ordered, information-gain block, sources. */
 export function guideTemplate(page) {
+  const { answer, rest } = answerFirst(page);
   return `
 <article class="wrap section">
   <div class="prose">
     <h1>${esc(page.h1)}</h1>
     ${page.lede ? `<p class="lede">${inline(page.lede)}</p>` : ''}
+    ${answer}
     ${meta(page)}
     ${toc(page.sections)}
-    ${renderBlocks(page.blocks, page)}
+    ${renderBlocks(rest, page)}
     ${faqBlock(page.faqs)}
     ${nextSteps(page.next)}
   </div>

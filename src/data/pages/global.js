@@ -235,20 +235,20 @@ export const getAQuote = {
   noindex: true,
   title: 'Plan Your Move to New Zealand | Removals to NZ',
   h1: 'Get your New Zealand removals quote',
-  lede: 'Tell us where you are moving from and five short things about the move, and a move consultant replies with a written estimate.',
+  lede: 'Three short steps: where you are moving, what you are taking, and how to reach you.',
   description: 'Request a written quote for removals to New Zealand from the UK, USA, Australia, Canada or Europe.',
   crumbs: c({ href: R.quote, label: 'Get a quote' }),
   blocks: [
     { type: 'h2', text: 'Moving from one of these countries?' },
     {
       type: 'p',
-      text: 'Each has its own quote page with the questions phrased the way moves work there: [UK](/uk/get-a-quote/), [USA](/us/get-a-quote/), [Australia](/au/get-a-quote/), [Canada](/ca/get-a-quote/) and [Europe](/europe/get-a-quote/). The form on this page works for anywhere.'
+      text: 'Each has its own quote page: [UK](/uk/get-a-quote/), [USA](/us/get-a-quote/), [Australia](/au/get-a-quote/), [Canada](/ca/get-a-quote/) and [Europe](/europe/get-a-quote/). The form on this page works for anywhere.'
     },
     { type: 'h2', text: 'What happens next' },
     {
       type: 'steps',
       items: [
-        { title: 'A written reply', body: 'Usually within one working day, from a consultant who handles your route.' },
+        { title: 'A written reply', body: 'We read your enquiry and reply by email to talk through the move.' },
         { title: 'A survey', body: 'By video or in person for anything bigger than a few boxes. No household move can be priced accurately from a form.' },
         { title: 'An itemised quote', body: 'Origin charges, freight and New Zealand destination charges shown separately, with exclusions listed.' }
       ]

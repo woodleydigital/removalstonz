@@ -288,6 +288,16 @@ async function audit() {
       }
     }
 
+    // The answer comes before the byline and contents list, so a phone reader
+    // meets it without scrolling past page furniture.
+    const answerAt = html.indexOf('class="answer"');
+    for (const furniture of ['class="toc"', 'class="meta"']) {
+      const at = html.indexOf(furniture);
+      if (answerAt > -1 && at > -1 && ['guide', 'destination', 'service'].includes(page?.template) && at < answerAt) {
+        fail(path, 'answer-first', `${furniture} is rendered before the answer block`);
+      }
+    }
+
     /* --- 5. Images (playbook 4.8) ------------------------------------- */
 
     const imgs = [...html.matchAll(/<img\b[^>]*>/g)].map((m) => m[0]);

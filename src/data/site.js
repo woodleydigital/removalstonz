@@ -86,7 +86,7 @@ export const OFFICES = [];
 export const CONTACT = {
   email: 'enquiries@removalstonz.com',
   phones: { uk: null, us: null, au: null, ca: null, europe: null },
-  responseCommitment: 'We reply to written quote requests within one working day.'
+  responseCommitment: 'We reply in writing.'
 };
 
 export const FACT_CONFIDENCE = ['sourced', 'planning'];
