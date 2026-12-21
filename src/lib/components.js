@@ -120,6 +120,8 @@ export function breadcrumbs(crumbs) {
  *  - The frame reserves the form's first-step height up front (no layout shift)
  *    and app.js resizes it to each step from IMC's postMessage reports.
  *  - The hero frame loads eagerly; frames further down load lazily.
+ *  - If the form never answers (an error page, or framing refused), app.js
+ *    swaps the frame for a panel linking to IMC's own quote page.
  *  - A plain link to IMC's full quote page sits under every frame, so a blocked
  *    or failed embed never strands someone who wants to enquire.
  * ------------------------------------------------------------------ */
@@ -138,6 +140,12 @@ export function leadForm(opts = {}) {
   <iframe class="lead__frame" src="${esc(src)}" title="Plan your move — enquiry form from International Moving Company"
           loading="${eager ? 'eager' : 'lazy'}" data-enquiry-frame data-origin="${esc(ENQUIRY.origin)}"
           referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  <div class="lead__offline" data-enquiry-offline hidden>
+    <p class="eyebrow">Your moving plan</p>
+    <h2>Plan your move</h2>
+    <p>Our enquiry form is on the International Moving Company website. Tell us where you are moving from and to, what you are taking, and how to reach you.</p>
+    <a class="btn btn--primary btn--block" href="${esc(fallback)}" data-cta="enquiry-offline">Open the enquiry form</a>
+  </div>
   <p class="lead__fallback">Form not loading? <a href="${esc(fallback)}" rel="noopener">Plan your move on internationalmoving.company</a>.</p>
 </div>`;
 }

@@ -48,6 +48,10 @@ dropped from the page and rejected by the API.
   configured IMC origin *and* from one of this page's own frames. Messages
   carry no personal data.
 - **The hero frame loads eagerly**; frames lower on a page load lazily.
+- **If the form does not answer.** Once a frame loads, `app.js` asks IMC's page
+  to reply. With no reply in about four seconds (an error page, or framing
+  refused) the frame is swapped for a panel linking to IMC's quote page. A
+  late reply brings the form back.
 - **Fallback.** Under every frame is a plain link to IMC's own quote page, so
   a blocked or failed embed never strands someone who wants to enquire.
 - **Confirmation** is shown inside the frame by IMC's form. There is no
@@ -60,7 +64,8 @@ dropped from the page and rejected by the API.
 ## Staging and previews
 
 The embed only renders on origins IMC's `frame-ancestors` allows:
-`removalstonz.com`, any `*.removalstonz.com` subdomain, and anything listed in
+`removalstonz.com`, any `*.removalstonz.com` subdomain,
+`removalstonz.vercel.app`, and anything listed in
 IMC's `EMBED_FRAME_ANCESTORS` environment variable.
 
 - **Staging on a subdomain** (for example `staging.removalstonz.com`) works

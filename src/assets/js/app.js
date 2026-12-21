@@ -24,7 +24,40 @@
     document.dispatchEvent(new CustomEvent('rtnz:' + name, { detail: detail || {} }));
   }
 
+  // A cross-origin frame cannot be inspected, and an error page or a refused
+  // frame still fires `load`. So ask the form to answer; if it stays silent,
+  // show the link panel instead. A late answer brings the form back.
+  function setOffline(frame, offline) {
+    var box = frame.closest('.lead--embed');
+    var panel = box && box.querySelector('[data-enquiry-offline]');
+    if (offline) { if (frame.hasAttribute('data-answered')) return; }
+    else { frame.setAttribute('data-answered', ''); frame.style.visibility = ''; }
+    if (!panel) return;
+    frame.hidden = offline;
+    panel.hidden = !offline;
+    box.querySelector('.lead__fallback').hidden = offline;
+  }
+
+  function checkFrame(frame) {
+    var tries = 0;
+    (function ask() {
+      if (frame.hasAttribute('data-answered')) return;
+      if (tries++ >= 8) { setOffline(frame, true); return; }
+      try { frame.contentWindow.postMessage({ source: 'imc-enquiry-host' }, frame.dataset.origin); } catch (e) {}
+      window.setTimeout(ask, 500);
+    })();
+  }
+
   if (frames.length) {
+    frames.forEach(function (frame) {
+      // Unseen until it answers, so an error page never flashes up.
+      frame.style.visibility = 'hidden';
+      frame.addEventListener('load', function () { checkFrame(frame); });
+    });
+    // An eager frame may have loaded before this script ran.
+    window.addEventListener('load', function () {
+      frames.forEach(function (frame) { if (frame.loading !== 'lazy') checkFrame(frame); });
+    });
     window.addEventListener('message', function (e) {
       var data = e.data;
       if (!data || data.source !== 'imc-enquiry') return;
@@ -33,6 +66,7 @@
         if (frames[i].contentWindow === e.source && frames[i].dataset.origin === e.origin) frame = frames[i];
       }
       if (!frame) return;
+      setOffline(frame, false);
       if (data.type === 'height' && typeof data.height === 'number' && data.height > 200 && data.height < 5000) {
         frame.style.height = Math.ceil(data.height) + 'px';
         frame.setAttribute('data-sized', '');
