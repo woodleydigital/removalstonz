@@ -16,6 +16,7 @@ const HOME = { href: R.global, label: 'Home' };
 const AU = { href: M.home, label: 'Australia' };
 const c = (...items) => [HOME, AU, ...items];
 const PUB = '2026-09-28';
+const REVIEWED = '2026-12-23';
 const AREAS = ['Australia', 'New Zealand'];
 
 export const auHome = {
@@ -32,7 +33,7 @@ export const auHome = {
   description:
     'Trans-Tasman removals from Australia to New Zealand: part loads and containers from every capital, NZ biosecurity-ready packing, door to door in 4–8 weeks.',
   published: PUB,
-  updated: PUB,
+  updated: REVIEWED,
   crumbs: [HOME, AU],
   heroCta: { href: M.cost, label: 'See what it costs' },
   heroTrust: [
@@ -70,16 +71,16 @@ export const auHome = {
     { type: 'h2', text: 'Coming home to New Zealand?' },
     {
       type: 'p',
-      text: 'A large share of trans-Tasman moves are New Zealanders returning after years in Australia. Returning citizens and residents can generally bring used household goods and personal effects in without duty or GST, under conditions set by NZ Customs — goods you have owned and used, for your own use. New items bought just before the move are the usual exception. The [customs guide](/guides/new-zealand-customs-personal-effects/) explains the framework.'
+      text: 'A large share of trans-Tasman moves are New Zealanders returning after years in Australia. Coming home does not automatically make your goods duty-free. You must have lived outside New Zealand for **the whole 21 months** before you arrive, not counting short visits, and have owned and used the goods before leaving Australia. If you moved over 18 months ago and it has not worked out, expect duty and GST on the depreciated value. The [customs guide](/guides/new-zealand-customs-personal-effects/) shows how that is worked out.'
     },
     {
       type: 'p',
-      text: 'Australian citizens moving to New Zealand usually arrive on a resident visa under the Trans-Tasman Travel Arrangement, which is relevant to the same concession. Check your own position with NZ Customs before you ship.'
+      text: 'An Australian passport counts as the residence document for the concession, so Australian citizens need no separate visa for it. The 21-month and used-goods tests still apply.'
     },
     { type: 'h2', text: 'The timing trap on a short route' },
     {
       type: 'p',
-      text: 'On long routes, goods almost always arrive after their owners. Across the Tasman, a shipment packed the day before you fly can easily land first — and NZ Customs generally will not clear unaccompanied goods until you have arrived. We plan the pickup date around your flight, or quote a few days of storage, so nothing sits at the wharf running up charges.'
+      text: 'On long routes, goods almost always arrive after their owners. Across the Tasman, a shipment packed the day before you fly can easily land first. Customs can still apply the duty-free concession to goods that arrive up to six months before you, but an officer has to agree to it. We plan the pickup date around your flight, or quote a few days of storage, so nothing sits at the wharf running up charges.'
     },
     { type: 'h2', text: 'What to clean before a trans-Tasman move' },
     {
@@ -106,9 +107,9 @@ export const auHome = {
   ],
   faqs: [
     { q: 'How long does it take to move from Australia to New Zealand?', a: 'Plan on four to eight weeks door to door for a part load and a little less for your own container. The sailing is about one to two weeks. See [trans-Tasman shipping times](/au/shipping-times-australia-to-new-zealand/).' },
-    { q: 'Can I bring my car from Australia to New Zealand?', a: 'Often, yes — Australian cars are right-hand drive like New Zealand\'s. It must be cleaned for MPI and certified and complied through NZ Transport Agency Waka Kotahi, and it may attract duty or GST depending on your status.' },
+    { q: 'Can I bring my car from Australia to New Zealand?', a: 'Often, yes: Australian cars are right-hand drive. For the duty-free concession you must have owned and used it for a year before leaving, and you repay the charges if you sell within two years. It also needs a border inspection, entry certification and a thorough clean for MPI.' },
     { q: 'Is it cheaper to use a removalist or ship it myself?', a: 'For anything more than a few boxes, a door-to-door removalist is usually cheaper once New Zealand port, customs, MPI and delivery charges are counted. See the [cost guide](/au/cost-of-moving-to-new-zealand-from-australia/).' },
-    { q: 'Do returning New Zealanders pay GST on their belongings?', a: 'Generally not on used personal effects that qualify for the concession. New goods may attract GST. Confirm your position with NZ Customs.' }
+    { q: 'Do returning New Zealanders pay GST on their belongings?', a: 'Not on used goods, if they have been away for the whole 21 months before returning. Come back sooner and duty and GST usually apply to the depreciated value.' }
   ],
   next: [
     { href: M.cost, label: 'What a move from Australia costs', why: 'How trans-Tasman quotes are built.' },
@@ -129,7 +130,7 @@ export const auCost = {
   description:
     'Cost of moving to New Zealand from Australia: how removalists price trans-Tasman moves, part load against container, backloading, and NZ charges to check.',
   published: PUB,
-  updated: PUB,
+  updated: REVIEWED,
   crumbs: c({ href: M.cost, label: 'Cost of moving to New Zealand' }),
   service: {
     name: 'Australia to New Zealand removals quotation and cost planning',
@@ -175,6 +176,15 @@ export const auCost = {
         ['15–30 m³', 'Three-bedroom home', 'Part load or 20ft container', '4–7 weeks'],
         ['30–67 m³', 'Four bedrooms and up, or with a car', '40ft container', '3–6 weeks']
       ]
+    },
+    {
+      type: 'worked',
+      caption: 'Worked example: a two-bedroom Australian unit, taking the appliances',
+      items: [['main-bedroom-bed-king', 1, 'Queen bed'], ['bedroom-2-bed-single', 1], ['main-bedroom-bedside-cabinet', 3, 'Bedside tables'], ['main-bedroom-chest-of-drawers', 2, 'Chests of drawers'], ['living-room-sofa-3-seat', 1], ['living-room-television', 1], ['living-room-television-cabinet', 1], ['kitchen-fridge-freezer', 1], ['utility-room-washing-machine', 1], ['dining-room-dining-table', 1], ['dining-room-dining-chair', 4, 'Dining chairs'], ['garden-and-outdoor-barbecue', 1], ['garden-and-outdoor-garden-chair', 4, 'Outdoor chairs'], ['main-bedroom-small-carton', 20, 'Small cartons'], ['main-bedroom-large-carton', 20, 'Large cartons']]
+    },
+    {
+      type: 'p',
+      text: 'The barbecue and outdoor chairs are about a tenth of this load and the part MPI looks at hardest. They are the first things to consider selling.'
     },
     { type: 'h2', text: 'Backloading, part loads and containers' },
     {
@@ -222,7 +232,7 @@ export const auTimes = {
   description:
     'Australia to New Zealand shipping times for household removals: trans-Tasman sailings from each capital, consolidation, NZ customs and MPI, and delivery.',
   published: PUB,
-  updated: PUB,
+  updated: REVIEWED,
   crumbs: c({ href: M.times, label: 'Shipping times' }),
   sections: ['A short sailing, a longer move', 'Where the weeks actually go', 'Departure ports', 'Getting the timing right'],
   blocks: [
@@ -256,7 +266,7 @@ export const auTimes = {
     {
       type: 'ul',
       items: [
-        '**Arrive before your goods.** NZ Customs generally will not clear unaccompanied goods until you are in New Zealand.',
+        '**Arrive before your goods if you can.** If they land first, a Customs officer has to agree to apply the duty-free concession.',
         '**Be ready on pickup day** — documents signed and outdoor items clean — so your shipment makes the first available sailing.',
         '**Send your passport arrival details** to your removalist as soon as you land.',
         '**Have a delivery address, or storage booked.** Goods waiting at a New Zealand depot for an address run up charges.'

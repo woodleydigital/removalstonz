@@ -108,7 +108,7 @@ export const chooser = {
       items: [
         '**Volume, not rooms.** Every international quote is built from cubic metres (or cubic feet). The [volume calculator](/tools/moving-volume-calculator/) publishes every per-item figure it uses, so you can check any quote against the same standard.',
         '**Biosecurity, not just customs.** New Zealand inspects household goods for soil, seeds, insects and untreated wood. Muddy boots, a used lawnmower or a wicker chair can hold a shipment up and add treatment charges. Read [what you cannot bring](/guides/new-zealand-biosecurity-what-you-cannot-bring/) before anything is packed.',
-        '**Paperwork timing.** Personal effects concessions depend on your visa or residence status and on the goods having been owned and used before you arrive. The [customs guide](/guides/new-zealand-customs-personal-effects/) explains the framework and what NZ Customs will ask to see.'
+        '**Paperwork timing.** To bring used goods in free of duty and GST you must already hold your visa when they land, and have lived outside New Zealand for 21 months. The [customs guide](/guides/new-zealand-customs-personal-effects/) covers who qualifies and what it costs if you do not.'
       ]
     },
     { type: 'h2', text: 'How a move to New Zealand works, from any country' },
@@ -129,7 +129,7 @@ export const chooser = {
         },
         {
           title: 'NZ Customs and MPI clearance',
-          body: 'Your documents are lodged, and MPI decides whether the shipment needs inspection. Clean, well-listed goods clear fastest.'
+          body: 'Your documents are lodged and MPI inspects sea containers. Clean, well-listed goods clear fastest.'
         },
         {
           title: 'Delivery anywhere in New Zealand',
@@ -196,9 +196,9 @@ export const volumeCalculator = {
     {
       type: 'ul',
       items: [
-        '**Count what is going, not what you own.** New Zealand homes are often sold or let furnished, and furniture is expensive to ship on a long lane. Decide what stays before you count.',
+        '**Count what is going, not what you own.** Furniture takes most of the space, so decide what stays before you count.',
         '**Leave out what biosecurity will make difficult.** Used garden tools, outdoor furniture, wicker and anything that has been in soil can be shipped, but only spotlessly clean. Some families decide it is not worth it.',
-        '**Count cartons generously.** People underestimate boxes more than furniture. A typical two-bedroom home fills forty to sixty cartons.',
+        '**Count cartons generously.** People underestimate boxes more than furniture. Forty large cartons is 5.6 m³ before you add a single chair.',
         '**Remember a vehicle is separate.** Cars and motorbikes are not in this inventory; they change the shipment to a container of your own.'
       ]
     },

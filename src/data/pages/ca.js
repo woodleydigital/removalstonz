@@ -15,6 +15,7 @@ const HOME = { href: R.global, label: 'Home' };
 const CA = { href: M.home, label: 'Canada' };
 const c = (...items) => [HOME, CA, ...items];
 const PUB = '2026-09-28';
+const REVIEWED = '2026-12-23';
 const AREAS = ['Canada', 'New Zealand'];
 
 export const caHome = {
@@ -31,7 +32,7 @@ export const caHome = {
   description:
     'Moving to New Zealand from Canada: door-to-door international moving via Vancouver, Montreal or Halifax, shared and full containers, NZ biosecurity-ready packing.',
   published: PUB,
-  updated: PUB,
+  updated: REVIEWED,
   crumbs: [HOME, CA],
   heroCta: { href: M.cost, label: 'See what it costs' },
   heroTrust: [
@@ -76,7 +77,7 @@ export const caHome = {
       type: 'ul',
       items: [
         '**Appliances and 120 V electronics.** New Zealand\'s 230 V, 50 Hz supply will not run most Canadian appliances without transformers. Dual-voltage devices are fine with a plug adapter.',
-        '**Your vehicle, in most cases.** New Zealand drives on the left and restricts left-hand-drive vehicles. Check with NZ Transport Agency Waka Kotahi before you ship one.',
+        '**Your vehicle, in almost all cases.** Cars under 20 years old with the wheel on the left generally cannot be registered without a [Category A permit](https://www.nzta.govt.nz/vehicles/importing-a-vehicle/2-complying-with-vehicle-standards-and-providing-evidence/importing-a-left-hand-drive-vehicle/category-a-special-interest-left-hand-drive-vehicles). Only 500 are issued a year, and only to New Zealand citizens and residents.',
         '**Winter gear you will not use.** Snow blowers and heavy winter tires rarely earn their freight — although the South Island does have real winters.',
         '**Anything that has been in the dirt.** Garden tools, bikes, hockey and camping gear must be spotless for MPI.'
       ]
@@ -97,7 +98,7 @@ export const caHome = {
   faqs: [
     { q: 'How long does it take to ship household goods from Canada to New Zealand?', a: 'Plan on eight to fifteen weeks door to door by sea; about three to four weeks at sea from Vancouver. See [shipping times from Canada](/ca/shipping-times-canada-to-new-zealand/).' },
     { q: 'How much does it cost to move from Canada to New Zealand?', a: 'It depends on volume, your province and whether you share a container. The [Canada cost guide](/ca/cost-of-moving-to-new-zealand-from-canada/) explains how quotes are built.' },
-    { q: 'Can I take my Canadian car to New Zealand?', a: 'Left-hand-drive vehicles face restrictions in New Zealand. Check eligibility with NZ Transport Agency Waka Kotahi before shipping one; most people sell and buy locally.' },
+    { q: 'Can I take my Canadian car to New Zealand?', a: 'Rarely. A left-hand-drive car under 20 years old needs a special-interest permit, limited to 500 a year and to New Zealand citizens and residents. Most people sell in Canada and buy in New Zealand.' },
     { q: 'Will my bedding fit New Zealand beds?', a: 'Not always. Canadian Queen beds are close to a New Zealand Queen, but a Canadian King is wider than a New Zealand King, so King linen and frames may not fit.' }
   ],
   next: [
@@ -119,7 +120,7 @@ export const caCost = {
   description:
     'Cost of moving to New Zealand from Canada: how quotes are built from volume, west versus east routing, shared versus full containers, and charges to check.',
   published: PUB,
-  updated: PUB,
+  updated: REVIEWED,
   crumbs: c({ href: M.cost, label: 'Cost of moving to New Zealand' }),
   service: {
     name: 'Canada to New Zealand moving quotation and cost planning',
@@ -172,6 +173,11 @@ export const caCost = {
         ['Larger family home', '30–67 m³ (1,050–2,350 cu ft)', '40ft container', '8–12 weeks']
       ]
     },
+    {
+      type: 'worked',
+      caption: 'Worked example: a one-bedroom Canadian condo, without appliances',
+      items: [['main-bedroom-bed-king', 1, 'Queen bed'], ['main-bedroom-bedside-cabinet', 2, 'Night tables'], ['main-bedroom-chest-of-drawers', 1], ['living-room-sofa-2-seat', 1], ['living-room-armchair', 1], ['living-room-coffee-table', 1], ['living-room-bookcase', 1], ['dining-room-dining-chair', 2, 'Dining chairs'], ['study-or-playroom-desk', 1], ['garage-and-workshop-bicycle', 1], ['main-bedroom-small-carton', 15, 'Small boxes'], ['main-bedroom-large-carton', 15, 'Large boxes']]
+    },
     { type: 'h2', text: 'Questions to ask every mover' },
     {
       type: 'ul',
@@ -222,7 +228,7 @@ export const caTimes = {
   description:
     'How long shipping household goods from Canada to New Zealand takes: Vancouver, Montreal and Halifax routings, customs and MPI clearance, and delivery.',
   published: PUB,
-  updated: PUB,
+  updated: REVIEWED,
   crumbs: c({ href: M.times, label: 'Shipping times' }),
   sections: ['The short answer', 'Where the weeks actually go', 'Routing by province', 'Arriving in the right season'],
   blocks: [
@@ -254,7 +260,7 @@ export const caTimes = {
     { type: 'h2', text: 'Arriving in the right season' },
     {
       type: 'p',
-      text: 'New Zealand\'s seasons are the reverse of Canada\'s. If you pack in the Canadian autumn, your goods arrive in the New Zealand summer, so send summer clothes by [air](/guides/sea-vs-air-freight-to-new-zealand/) or in your suitcase and let the parkas take the slow route. Also plan around your own arrival: NZ Customs generally will not clear your goods until you are in the country.'
+      text: 'New Zealand\'s seasons are the reverse of Canada\'s. If you pack in the Canadian autumn, your goods arrive in the New Zealand summer, so send summer clothes by [air](/guides/sea-vs-air-freight-to-new-zealand/) or in your suitcase and let the parkas take the slow route. Make sure your visa is granted before the goods land: the duty-free concession depends on it.'
     }
   ],
   faqs: [

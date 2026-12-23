@@ -275,6 +275,38 @@ export function volumeAssumptions() {
 </div>`;
 }
 
+/**
+ * A worked shipment, added up from the published inventory. The figures are
+ * computed here rather than typed, so an example can never disagree with the
+ * calculator. `items` is [[inventory id, quantity, optional label], …].
+ */
+export function workedVolume({ caption, items, imperial = false }) {
+  const all = new Map(ITEM_GROUPS.flatMap((g) => g.items.map((i) => [i.id, i])));
+  const unit = (m3) => (imperial ? `${Math.round(m3 * 35.315)}` : m3.toFixed(2));
+  let total = 0;
+  const rows = items.map(([id, qty, label]) => {
+    const item = all.get(id);
+    if (!item) throw new Error(`workedVolume: unknown inventory item "${id}"`);
+    total += item.cbm * qty;
+    return `<tr><th scope="row">${esc(label || item.label)}</th><td>${qty}</td><td>${unit(item.cbm)}</td><td>${unit(item.cbm * qty)}</td></tr>`;
+  });
+  const band = LOAD_BANDS.find((l) => total <= l.max);
+  const sum = imperial
+    ? `${Math.round(total * 35.315)} cu ft (${total.toFixed(1)} m³)`
+    : `${total.toFixed(1)} m³ (${Math.round(total * 35.315)} cu ft)`;
+  const u = imperial ? 'cu ft' : 'm³';
+  return `
+<div class="table-scroll">
+  <table class="table--compact">
+    <caption>${esc(caption)}</caption>
+    <thead><tr><th scope="col">Item</th><th scope="col">Qty</th><th scope="col">${u} each</th><th scope="col">${u} total</th></tr></thead>
+    <tbody>${join(rows)}</tbody>
+    <tfoot><tr><th scope="row" colspan="2">Total shipment</th><td colspan="2"><strong>${sum}</strong></td></tr></tfoot>
+  </table>
+</div>
+<p><strong>What that means:</strong> ${esc(band.label.split(' — ')[0])}. Swap in your own numbers with the <a href="/tools/moving-volume-calculator/">volume calculator</a>.</p>`;
+}
+
 /* ------------------------------------------------------------------ *
  * Affiliations
  *

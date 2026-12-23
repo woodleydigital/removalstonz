@@ -16,6 +16,7 @@ const HOME = { href: R.global, label: 'Home' };
 const US = { href: M.home, label: 'USA' };
 const c = (...items) => [HOME, US, ...items];
 const PUB = '2026-09-28';
+const REVIEWED = '2026-12-23';
 const AREAS = ['United States', 'New Zealand'];
 
 export const usHome = {
@@ -32,7 +33,7 @@ export const usHome = {
   description:
     'International movers from the USA to New Zealand: door-to-door household moving, shared and full containers, priced by cubic feet, cleared through NZ biosecurity.',
   published: PUB,
-  updated: PUB,
+  updated: REVIEWED,
   crumbs: [HOME, US],
   heroCta: { href: M.cost, label: 'See what it costs' },
   heroTrust: [
@@ -76,7 +77,7 @@ export const usHome = {
       type: 'ul',
       items: [
         '**Appliances and most electronics.** New Zealand runs on 230 V at 50 Hz; US appliances are built for 120 V at 60 Hz. Washers, dryers, refrigerators, microwaves and power tools generally will not work without heavy transformers. Dual-voltage laptops and phone chargers are fine with a plug adapter.',
-        '**Your car, usually.** New Zealand drives on the left and restricts left-hand-drive vehicles. Check with NZ Transport Agency Waka Kotahi before shipping one; for most American cars, selling in the US and buying in New Zealand is simpler.',
+        '**Your car, almost always.** Cars under 20 years old with the wheel on the left generally cannot be registered without a [Category A permit](https://www.nzta.govt.nz/vehicles/importing-a-vehicle/2-complying-with-vehicle-standards-and-providing-evidence/importing-a-left-hand-drive-vehicle/category-a-special-interest-left-hand-drive-vehicles). Only 500 are issued a year, and only to New Zealand citizens and residents. Sell in the US and buy in New Zealand.',
         '**Oversized furniture.** A sectional or a California King bed built for a large US home may not fit a New Zealand house, and US King and Queen bedding does not match NZ sizes exactly.',
         '**The garage and yard.** Mowers, tools, grills and yard furniture must be spotless for MPI biosecurity. Many are not worth the cleaning.'
       ]
@@ -95,7 +96,7 @@ export const usHome = {
     { type: 'h2', text: 'Why New Zealand biosecurity matters for Americans' },
     {
       type: 'p',
-      text: 'New Zealand checks household goods for soil, seeds, insects and untreated wood far more closely than most countries. Shipments of vehicles and machinery from the United States can also fall under seasonal measures for the brown marmorated stink bug, which MPI applies during the Northern Hemisphere autumn and winter. Clean everything that has been outdoors, and read [what you cannot bring](/guides/new-zealand-biosecurity-what-you-cannot-bring/) before the packers arrive.'
+      text: 'New Zealand checks household goods for soil, seeds, insects and untreated wood far more closely than most countries. Shipments of vehicles and machinery from the United States can also fall under seasonal measures for the brown marmorated stink bug, which run from 1 September to 30 April. Clean everything that has been outdoors, and read [what you cannot bring](/guides/new-zealand-biosecurity-what-you-cannot-bring/) before the packers arrive.'
     },
     {
       type: 'note',
@@ -130,7 +131,7 @@ export const usCost = {
   description:
     'Cost of moving to New Zealand from the USA: how international quotes are priced by cubic feet, shared versus full containers, and the charges often left out.',
   published: PUB,
-  updated: PUB,
+  updated: REVIEWED,
   crumbs: c({ href: M.cost, label: 'Cost of moving to New Zealand' }),
   service: {
     name: 'US to New Zealand moving quotation and cost planning',
@@ -187,6 +188,11 @@ export const usCost = {
       type: 'p',
       text: 'A 20ft container holds about 1,150 cubic feet of household goods and a 40ft about 2,350. Somewhere around 800–1,000 cubic feet, your own container starts to compete with a shared one on price and beats it on speed.'
     },
+    {
+      type: 'worked', imperial: true,
+      caption: 'Worked example: a two-bedroom US home, with 120-volt appliances left behind',
+      items: [['main-bedroom-bed-king', 1, 'Queen bed'], ['bedroom-2-bed-double', 1, 'Full bed'], ['main-bedroom-bedside-cabinet', 4, 'Nightstands'], ['main-bedroom-chest-of-drawers', 2, 'Dressers'], ['living-room-sofa-3-seat', 1, 'Three-seat couch'], ['living-room-armchair', 2, 'Armchairs'], ['living-room-coffee-table', 1], ['living-room-bookcase', 2, 'Bookcases'], ['dining-room-dining-table', 1], ['dining-room-dining-chair', 6, 'Dining chairs'], ['study-or-playroom-desk', 1], ['garage-and-workshop-bicycle', 2, 'Bicycles'], ['main-bedroom-small-carton', 25, 'Small boxes'], ['main-bedroom-large-carton', 30, 'Large boxes']]
+    },
     { type: 'h2', text: 'The inland leg' },
     {
       type: 'p',
@@ -229,7 +235,7 @@ export const usTimes = {
   description:
     'How long shipping household goods from the USA to New Zealand takes: West Coast versus East Coast, inland pickups, customs and MPI clearance, and delivery.',
   published: PUB,
-  updated: PUB,
+  updated: REVIEWED,
   crumbs: c({ href: M.times, label: 'Shipping times' }),
   sections: ['Door to door, not port to port', 'Where the weeks actually go', 'West Coast, Gulf and East Coast', 'Getting your things sooner'],
   blocks: [
@@ -275,7 +281,7 @@ export const usTimes = {
   ],
   faqs: [
     { q: 'What is the fastest way to move household goods from the US to New Zealand?', a: 'Your own container from a West Coast port — often eight to ten weeks door to door. Air freight takes one to three weeks for a small shipment.' },
-    { q: 'Can my shipment arrive before I do?', a: 'It can, but NZ Customs generally will not clear it until you have arrived. Time the sailing around your flight, or plan a short period in storage.' }
+    { q: 'Can my shipment arrive before I do?', a: 'Yes, but a Customs officer then has to agree to apply the duty-free concession, and you must already hold your visa when it lands. From the US it normally arrives after you.' }
   ],
   next: [
     { href: M.cost, label: 'What moving to New Zealand costs from the US', why: 'The price side of the same decisions.' },

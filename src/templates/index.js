@@ -3,6 +3,7 @@ import {
   leadForm,
   calculator,
   volumeAssumptions,
+  workedVolume,
   answerBlock,
   faqBlock,
   factsList,
@@ -62,10 +63,10 @@ function renderBlock(b, page) {
     case 'table':
       return `
 <div class="table-scroll">
-  <table>
+  <table${b.stack ? ' class="table--stack"' : ''}>
     ${b.caption ? `<caption>${inline(b.caption)}</caption>` : ''}
     <thead><tr>${map(b.head, (h) => `<th scope="col">${esc(h)}</th>`)}</tr></thead>
-    <tbody>${map(b.rows, (r) => `<tr>${map(r, (c, i) => (i === 0 ? `<th scope="row">${inline(c)}</th>` : `<td>${inline(c)}</td>`))}</tr>`)}</tbody>
+    <tbody>${map(b.rows, (r) => `<tr>${map(r, (c, i) => (i === 0 ? `<th scope="row">${inline(c)}</th>` : `<td${b.stack ? ` data-label="${esc(b.head[i])}"` : ''}>${inline(c)}</td>`))}</tr>`)}</tbody>
   </table>
 </div>`;
 
@@ -92,6 +93,9 @@ function renderBlock(b, page) {
 
     case 'volume-assumptions':
       return volumeAssumptions();
+
+    case 'worked':
+      return workedVolume(b);
 
     case 'journey':
       return journeyDiagram({ heading: b.heading, intro: b.intro, market: b.market || page.market || 'uk' });

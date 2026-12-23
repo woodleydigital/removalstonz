@@ -52,8 +52,7 @@ export const R = {
     partLoad: '/uk/services/part-load-removals-to-new-zealand/',
     furniture: '/uk/services/furniture-removals-to-new-zealand/',
     container: '/uk/services/container-shipping-to-new-zealand/',
-    baggage: '/uk/services/excess-baggage-to-new-zealand/',
-    collection: '/uk/collection-areas/'
+    baggage: '/uk/services/excess-baggage-to-new-zealand/'
   },
   us: marketRoutes('us'),
   au: marketRoutes('au'),

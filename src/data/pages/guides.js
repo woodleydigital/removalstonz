@@ -17,7 +17,12 @@ const c = (...items) => [{ href: R.global, label: 'Home' }, ...items];
 const GUIDES = { href: R.guides, label: 'Guides' };
 const gc = (item) => c(GUIDES, item);
 const PUB = '2026-09-28';
+const REVIEWED = '2026-12-23'; // checked against the primary sources listed on each page
 
+const HOUSEHOLD_SRC = {
+  name: 'NZ Customs — Household effects',
+  url: 'https://www.customs.govt.nz/travel-to-and-from-new-zealand/move-to-new-zealand-permanently/household-effects'
+};
 const CUSTOMS_SRC = { name: 'New Zealand Customs Service', url: 'https://www.customs.govt.nz/' };
 const MPI_SRC = { name: 'Ministry for Primary Industries — Biosecurity New Zealand', url: 'https://www.mpi.govt.nz/' };
 
@@ -79,107 +84,133 @@ export const customs = {
   title: 'NZ Customs Rules for Personal Effects and Household Goods',
   h1: 'New Zealand customs rules for personal effects',
   lede:
-    'How NZ Customs treats household goods shipped to New Zealand: who can bring them in free of duty and GST, what you will be asked for, and the items that need permission first.',
+    'Who can bring household goods in free of duty and GST, the 21-month rule that catches returning New Zealanders, and what happens if you do not qualify.',
   description:
-    'NZ Customs rules for shipping household goods and personal effects to New Zealand: the concession, documents, timing, new goods, vehicles and restricted items.',
+    'NZ Customs rules for household goods: who qualifies duty and GST free, the 21-month rule, visa timing, documents, cars, and what you pay if you do not qualify.',
   published: PUB,
-  updated: PUB,
+  updated: REVIEWED,
   crumbs: gc({ href: R.customs, label: 'NZ customs rules' }),
   sections: [
-    'Two agencies, one border',
-    'The personal effects concession',
-    'What you will be asked for',
-    'Timing: you, then your goods',
-    'New goods, gifts and things bought for the move',
+    'Do you qualify?',
+    'Your visa has to come first',
+    'What the concession does not cover',
+    'If you do not qualify',
+    'The documents to have ready',
+    'Bringing a car or motorbike',
     'Items that need a permit or are restricted',
-    'Vehicles',
     'Sources and how we checked this'
   ],
   blocks: [
     {
       type: 'answer',
       paragraphs: [
-        'Household goods shipped to New Zealand are cleared by the **New Zealand Customs Service** (Te Mana Ārai o Aotearoa), which assesses duty and GST, and by the **Ministry for Primary Industries** (MPI), which decides the biosecurity risk. Both have to release a shipment before it can be delivered.',
-        'People arriving to live in New Zealand for the first time, and New Zealanders returning home, can usually bring in personal and household effects without paying duty or GST — provided the goods were theirs and in use before they came, and are for their own use. The detail of who qualifies and on what conditions is set by NZ Customs and changes, so this guide explains the framework and where to check it.'
+        'You can usually bring used household goods into New Zealand free of duty and GST if three things are true: you hold the right to live here, you have lived outside New Zealand for **the whole of the 21 months before you arrive**, and you owned and used the goods before you left. The **New Zealand Customs Service** calls this the household effects concession.',
+        'It covers people moving for the first time and New Zealanders coming home. It does not cover new items, and vehicles have stricter rules of their own.'
       ]
     },
-    { type: 'h2', text: 'Two agencies, one border' },
+    { type: 'h2', text: 'Do you qualify?' },
+    {
+      type: 'table',
+      stack: true,
+      caption: 'The household effects concession, as published by NZ Customs. All of these must be met.',
+      head: ['Test', 'What Customs requires', 'Where people get caught'],
+      rows: [
+        ['Right to live in NZ', 'One of: a New Zealand or Australian passport; a residence visa; a work visa issued for at least 12 months; a visitor visa issued for at least 3 years', 'Student visas do not qualify, though you can bring what you need for your studies, such as a desk, books and a computer'],
+        ['Time away', 'You lived outside New Zealand for the whole 21 months before arriving. Brief holidays and business trips back are allowed', 'Coming home at 20 months. Customs can make an exception for illness, injury or a death in the family, but not for a relationship ending or losing a job'],
+        ['Owned and used', 'You personally owned and used the goods before you left', 'Furniture bought for the move and still in its box'],
+        ['For you', 'The goods are for your own use, not for sale, as a gift or for someone else', 'Carrying items for friends or family']
+      ]
+    },
+    { type: 'h2', text: 'Your visa has to come first' },
     {
       type: 'p',
-      text: 'NZ Customs deals with the revenue and the prohibited-goods side: duty, GST, and items such as weapons and objectionable material. MPI deals with biosecurity: soil, plants, wood, food and animal products. Your mover\'s customs broker lodges one set of documents and works with both, but they make separate decisions. Biosecurity has [its own guide](/guides/new-zealand-biosecurity-what-you-cannot-bring/).'
+      text: 'The concession applies only if you hold your residence document **on the date the goods are imported**. If your container lands while your visa is still being decided, you may not qualify. On a long sailing that is easy to get wrong, so do not ship until the visa is granted, or you are confident it will be well before the ship arrives.'
     },
-    { type: 'h2', text: 'The personal effects concession' },
     {
       type: 'p',
-      text: 'The concession exists for people genuinely relocating. In general terms, NZ Customs looks at three things:'
+      text: 'Your goods do not have to arrive after you. They can come up to six months before you do, but the concession then needs a Customs officer\'s consent, so ask Customs before shipping. At the other end, goods that arrive more than five years after you also need consent.'
     },
-    {
-      type: 'ol',
-      items: [
-        '**Who you are.** A first-time arrival taking up residence, or a New Zealand citizen or resident returning after living overseas. Visitors and short-term workers are treated differently.',
-        '**How long the goods have been yours.** The concession is for effects you owned and used before arriving, not for goods bought to take with you.',
-        '**What happens to them next.** Goods admitted under the concession are for your own use; selling or disposing of them within a set period can make duty and GST payable after all.'
-      ]
-    },
-    {
-      type: 'note',
-      paragraphs: [
-        '**Check your own position with NZ Customs before you ship.** Qualifying periods, the treatment of vehicles and the conditions attached to the concession are set by Customs and are not reproduced here, because they change. Their guidance on bringing household goods to New Zealand is the authority.'
-      ]
-    },
-    { type: 'h2', text: 'What you will be asked for' },
+    { type: 'h2', text: 'What the concession does not cover' },
     {
       type: 'ul',
       items: [
-        '**Your passport**, with evidence of your arrival in New Zealand.',
-        '**Evidence of your status** — a residence or work visa, or New Zealand citizenship or residence.',
-        '**An unaccompanied baggage declaration**, the Customs form for goods travelling separately from you.',
-        '**A detailed inventory** of what is in the shipment. MPI uses this too, so vague entries ("misc. boxes") cause questions.',
-        '**The shipping documents** — the bill of lading or air waybill — which your mover supplies.'
+        '**New or unused items.** Declare them; duty and GST apply. Keep the receipts.',
+        '**Cars, motorbikes, scooters and boats.** They have a separate concession, below.',
+        '**Commercial goods.** Tools of your trade are fine; stock is not.',
+        '**The Goods Levy.** Every unaccompanied air or sea consignment pays one, even when the goods themselves are free of duty and GST.'
       ]
     },
-    { type: 'h2', text: 'Timing: you, then your goods' },
     {
       type: 'p',
-      text: 'NZ Customs generally expects you to have arrived in New Zealand before your unaccompanied effects are cleared, and asks for evidence of your arrival. If your goods would get there first — likely on the trans-Tasman route, less likely from the UK — the practical answer is to time the sailing later or plan for a short period in storage.'
+      text: 'Some things people assume are excluded are not. Customs lists washing machines and fridges, garden and power tools, trailers and non-motorised caravans, musical instruments and professional tools as household effects. A wine collection can qualify if you can show it was bought over an extended period for your own drinking. MPI may still want to inspect any of them.'
     },
-    { type: 'h2', text: 'New goods, gifts and things bought for the move' },
+    { type: 'h2', text: 'If you do not qualify' },
     {
       type: 'p',
-      text: 'New items, especially those still boxed, are the usual trigger for a duty or GST assessment, because they fall outside a concession designed for goods you have used. It is often cheaper to buy large appliances in New Zealand, where they will also suit the local power supply and plugs.'
+      text: 'Duty and GST are charged on the depreciated value, not on what you paid. Customs publishes the rates, which depend on how long you had owned and used each item:'
+    },
+    {
+      type: 'table',
+      caption: 'NZ Customs depreciation for household effects. New goods get no deduction.',
+      head: ['Owned and used overseas for', 'Deducted from the value'],
+      rows: [['Up to 3 months', '10%'], ['3 to 6 months', '20%'], ['6 to 12 months', '33%'], ['12 to 21 months', '50%']]
+    },
+    {
+      type: 'p',
+      text: 'So proof of when you bought things is worth money. If you are likely to miss the 21-month test, find receipts for your expensive items before you pack.'
+    },
+    { type: 'h2', text: 'The documents to have ready' },
+    {
+      type: 'ul',
+      items: [
+        '[Form NZCS 218](https://www.customs.govt.nz/globalassets/documents/nzcs-forms/nzcs-218-bring-personal-household-items-new-zealand.pdf), completed by the person who owns the goods. It covers other adults in the family too.',
+        'The photo page of the passport of every adult on the form.',
+        'Your visa, unless you hold a New Zealand or Australian passport.',
+        'A packing list of everything in the shipment.',
+        'The bill of lading (sea) or air waybill (air), and the arrival notice.',
+        'Receipts for anything new, and any permits.',
+        'MPI\'s supplementary biosecurity declaration.'
+      ]
+    },
+    {
+      type: 'p',
+      text: 'Customs will not start a clearance until it has all of them. You can use the shipping company, a customs broker of your choice, or do it yourself. The form also asks which countries you lived in or visited in the two months before arriving, so note them down while you remember.'
+    },
+    { type: 'h2', text: 'Bringing a car or motorbike' },
+    {
+      type: 'p',
+      text: 'A vehicle can come in under its own concession if you meet the visa and 21-month tests **and** personally owned and used it overseas for at least one year before you left or handed it over for shipping, whichever came first. You also sign an undertaking: sell it within two years and you must immediately pay the charges you were let off.'
+    },
+    {
+      type: 'p',
+      text: 'Passing Customs does not make a car legal to drive. It also has to be clean enough for MPI and meet NZ Transport Agency Waka Kotahi standards. Left-hand-drive cars under 20 years old are the big trap: they generally cannot be registered without a Category A permit, which is limited to 500 a year and mostly to rare or collectable models. Check [NZTA\'s import guide](https://www.nzta.govt.nz/vehicles/importing-a-vehicle) before you pay to ship one.'
     },
     { type: 'h2', text: 'Items that need a permit or are restricted' },
     {
       type: 'ul',
       items: [
-        '**Firearms and ammunition** — require a permit from New Zealand Police before import.',
-        '**Weapons** such as flick knives, knuckledusters and some martial-arts equipment — restricted or prohibited.',
-        '**Medicines** — personal quantities of prescription medicine are treated differently from larger amounts; controlled drugs are restricted.',
-        '**Alcohol and tobacco** — subject to limits and duty; do not pack them in a household shipment without asking.',
-        '**Protected species** — ivory, tortoiseshell, some corals, furs and timbers fall under CITES and need permits.',
-        '**Objectionable material** — prohibited.'
+        '**Firearms** need a permit before they are imported.',
+        '**Some weapons**, such as flick knives and knuckledusters, are restricted or prohibited.',
+        '**Medicines**: carry your own prescriptions with you rather than in the shipment.',
+        '**Protected species**: ivory, tortoiseshell, some corals, furs and timbers need CITES permits.',
+        '**Objectionable material** is prohibited.'
       ]
-    },
-    { type: 'h2', text: 'Vehicles' },
-    {
-      type: 'p',
-      text: 'Cars and motorbikes are cleared by NZ Customs, inspected by MPI (they must be clean, particularly underneath) and then need entry certification and compliance through NZ Transport Agency Waka Kotahi before they can be registered. Whether a vehicle qualifies for a concession depends on your status and how long you have owned and used it. Shipping a car is often, but not always, worth it; ask before you commit.'
     },
     {
       type: 'sources',
-      intro: 'This guide describes the general framework. It was checked against the following primary sources on the review date shown, and is reviewed every six months.',
+      intro: 'We read the Customs rules at source on the review date above. They can change, and Customs decides each case, so confirm yours before you ship.',
       items: [
-        { ...CUSTOMS_SRC, supports: 'duty and GST, the personal effects concession, the unaccompanied baggage declaration, and prohibited and restricted goods.' },
-        { ...MPI_SRC, supports: 'biosecurity clearance of household goods and vehicles.' },
-        { name: 'NZ Transport Agency Waka Kotahi', url: 'https://www.nzta.govt.nz/', supports: 'entry certification and compliance of imported vehicles.' },
-        { name: 'New Zealand Police — Firearms Safety Authority', url: 'https://www.firearmssafetyauthority.govt.nz/', supports: 'permits to import firearms.' }
+        { ...HOUSEHOLD_SRC, supports: 'who qualifies, what is covered, depreciation rates, the Goods Levy and the documents.' },
+        { name: 'NZ Customs Tariff, Part II, Concession 80 (effective 20 October 2026)', url: 'https://www.customs.govt.nz/media/y0ah02lh/part-ii-concessions-effective-20-october-2026.pdf', supports: 'the legal wording: holding your visa on the import date, the six-month and five-year limits, compassionate grounds, and the vehicle undertaking.' },
+        { name: 'NZ Customs — Importing personal vehicles', url: 'https://www.customs.govt.nz/travel-to-and-from-new-zealand/move-to-new-zealand-permanently/vehicles-vessels-and-aircraft', supports: 'the one-year ownership rule.' },
+        { name: 'NZTA — Category A left-hand drive permits', url: 'https://www.nzta.govt.nz/vehicles/importing-a-vehicle/2-complying-with-vehicle-standards-and-providing-evidence/importing-a-left-hand-drive-vehicle/category-a-special-interest-left-hand-drive-vehicles', supports: 'left-hand-drive restrictions.' }
       ]
     }
   ],
   faqs: [
-    { q: 'Do I pay GST on my household goods when I move to New Zealand?', a: 'Usually not, if you are moving to live in New Zealand or returning as a citizen or resident and the goods are your own, used effects. New goods and goods that fall outside the concession can attract GST and duty.' },
-    { q: 'Can my shipment arrive in New Zealand before I do?', a: 'It can arrive, but it generally cannot be cleared until you have. Plan the sailing or a short storage period around your own arrival.' },
-    { q: 'Who fills in the customs paperwork?', a: 'You sign the declaration; your mover\'s customs broker prepares and lodges the entry, and your inventory supports both the Customs and the MPI decision.' }
+    { q: 'I have been away for 18 months. Can I bring my things back tax-free?', a: 'Not under the household effects concession, which needs the whole 21 months. Customs can make an exception on compassionate grounds, such as illness or a death in the family. Otherwise duty and GST apply to the depreciated value.' },
+    { q: 'Can my shipment arrive in New Zealand before I do?', a: 'Yes, up to six months before, but a Customs officer has to agree to apply the concession, and you must already hold your visa when the goods land. Ask Customs first, and allow for storage.' },
+    { q: 'Does a working holiday visa count?', a: 'Customs accepts a current work visa issued for at least 12 months. Check with Customs that your visa type counts before you rely on it.' }
   ],
   next: [
     { href: R.biosecurity, label: 'Biosecurity: what you cannot bring', why: 'The other half of New Zealand border clearance.' },
@@ -198,7 +229,7 @@ export const biosecurity = {
   description:
     'MPI biosecurity rules for household goods shipped to New Zealand: outdoor items, wood and wicker, food, animal products, cleaning, inspection and treatment.',
   published: PUB,
-  updated: PUB,
+  updated: REVIEWED,
   crumbs: gc({ href: R.biosecurity, label: 'Biosecurity' }),
   sections: [
     'Why New Zealand is this strict',
@@ -206,14 +237,15 @@ export const biosecurity = {
     'Leave these behind',
     'How to clean for biosecurity',
     'What happens at inspection',
+    'Shipping a vehicle between September and April',
     'Sources and how we checked this'
   ],
   blocks: [
     {
       type: 'answer',
       paragraphs: [
-        'Biosecurity clearance for household goods is the job of the **Ministry for Primary Industries** (MPI), through Biosecurity New Zealand. MPI assesses every shipment from its inventory and can inspect it, require cleaning or treatment, or refuse items altogether. The costs of inspection and treatment are charged to the owner.',
-        'Most household goods pass without difficulty. The problems come from a predictable list: anything with soil on it, outdoor and sports gear, untreated wood and wicker, plant material and animal products. Clean them, list them clearly, or leave them behind.'
+        'Biosecurity clearance for household goods is the job of the **Ministry for Primary Industries** (MPI), through Biosecurity New Zealand. MPI says **inspection of sea containers is mandatory**; most other shipments are cleared on their paperwork alone. Inspection happens at an approved facility, and you pay for it.',
+        'So the question is not whether anyone will look, but how many of your things they will need to look at. MPI charges by the number of items it inspects, which means fewer outdoor, wooden and animal-related items is a smaller bill as well as a faster clearance.'
       ]
     },
     { type: 'h2', text: 'Why New Zealand is this strict' },
@@ -253,7 +285,7 @@ export const biosecurity = {
     { type: 'h2', text: 'How to clean for biosecurity' },
     {
       type: 'p',
-      text: 'Clean means no visible soil, plant matter or insects anywhere — including inside wheel rims, under mower decks, in the tread of boots and in the seams of tents. Clean items before the packers arrive, let them dry completely (damp items grow mould on a long sea voyage), and ask the crew to pack outdoor items together so they can be presented easily if MPI asks to see them.'
+      text: 'MPI\'s standard is that personal effects must be cleaned, dry and free of pests and contamination. It describes cleaning as shaking, wiping, washing, vacuuming or scraping the whole item, paying attention to corners and folds. In practice that means no visible soil, plant matter or insects anywhere — including inside wheel rims, under mower decks, in the tread of boots and in the seams of tents. Clean items before the packers arrive, let them dry completely (damp items grow mould on a long sea voyage), and ask the crew to pack outdoor items together so they can be presented easily if MPI asks to see them.'
     },
     {
       type: 'p',
@@ -261,22 +293,37 @@ export const biosecurity = {
     },
     { type: 'h2', text: 'What happens at inspection' },
     {
+      type: 'steps',
+      items: [
+        { title: 'You declare', body: 'A detailed inventory goes with the shipment, with Customs form NZCS 218. List restricted items plainly: "2 pairs hiking boots, cleaned", not "misc. garage".' },
+        { title: 'You add the supplementary declaration', body: 'It is optional, and worth doing. MPI says it can mean lower clearance costs and a faster release, because it answers the questions an officer would otherwise have to open boxes to settle.' },
+        { title: 'Items are inspected at an approved facility', body: 'Charges rise with the number of items inspected. You also pay if an inspector has to travel, or wait because the goods are not ready.' },
+        { title: 'Anything that fails is dealt with', body: 'It may be treated, sent back or destroyed, and some items cannot be treated at all. Treatment, storage and disposal are charged to you.' }
+      ]
+    },
+    {
       type: 'p',
-      text: 'If MPI calls an inspection, the relevant parts of your shipment are opened, usually at the depot, and examined. Items found with contamination may be cleaned or treated (by heat or fumigation) at your cost, sent back, or destroyed. An inspection also adds time. A clear inventory and clean goods are the only reliable way to keep both the cost and the delay down.'
+      text: 'Ask any mover three things in writing: is the MPI inspection fee in the price, who pays if an item needs treatment, and will they help you complete the supplementary declaration? See [current MPI fees](https://www.mpi.govt.nz/bring-send-to-nz/clearance-of-personal-goods-and-mail-to-nz/fees-and-charges-for-clearance-of-goods).'
+    },
+    { type: 'h2', text: 'Shipping a vehicle between September and April' },
+    {
+      type: 'p',
+      text: 'From **1 September to 30 April**, MPI applies extra rules to vehicles, machinery and parts from countries with the brown marmorated stink bug. They include the USA and much of Europe. Treatment may be needed before shipping, which adds cost and time. If you can choose, ship a vehicle outside that window, and check [MPI\'s current country list](https://www.mpi.govt.nz/import/vehicles-machinery-parts/brown-marmorated-stink-bug-requirements-for-importers) before booking.'
     },
     {
       type: 'sources',
-      intro: 'This guide describes the general framework. It was checked against the following primary sources on the review date shown, and is reviewed every six months.',
+      intro: 'These points come from MPI\'s published guidance. Rules and fees change, so confirm the current ones with MPI before you ship.',
       items: [
-        { ...MPI_SRC, supports: 'biosecurity requirements for personal effects and household goods, risk items, inspection and treatment.' },
-        { ...CUSTOMS_SRC, supports: 'joint border clearance of unaccompanied goods.' },
-        { name: 'International Plant Protection Convention — ISPM 15', url: 'https://www.ippc.int/', supports: 'the standard for wood packaging material.' }
+        { name: 'MPI — Household goods and personal effects', url: 'https://www.mpi.govt.nz/bring-send-to-nz/clearance-of-personal-goods-and-mail-to-nz/household-goods-and-personal-effects-importing-to-nz', supports: 'mandatory container inspection, the inventory and the declarations.' },
+        { name: 'MPI — Fees and charges for clearance', url: 'https://www.mpi.govt.nz/bring-send-to-nz/clearance-of-personal-goods-and-mail-to-nz/fees-and-charges-for-clearance-of-goods', supports: 'charging by number of items inspected.' },
+        { name: 'MPI — Import Health Standard for personal effects', url: 'https://www.mpi.govt.nz/dmsdocument/49096-Personal-Consignments-of-Products-for-Human-Consumption-and-Personal-Effects-2021-Import-Health-standard', supports: 'what counts as clean.' },
+        { name: 'MPI — Brown marmorated stink bug requirements', url: 'https://www.mpi.govt.nz/import/vehicles-machinery-parts/brown-marmorated-stink-bug-requirements-for-importers', supports: 'the season and the goods it covers.' }
       ]
     }
   ],
   faqs: [
     { q: 'Can I bring my garden tools to New Zealand?', a: 'Yes, if they are completely clean — no soil, seeds or plant material. Many people decide cleaning a shed full of tools is not worth it and buy new ones on arrival.' },
-    { q: 'Who pays if MPI inspects my shipment?', a: 'The owner. Inspection and any cleaning or treatment are charged to you, which is why many quotes list them as exclusions. Ask how yours handles it.' },
+    { q: 'Who pays if MPI inspects my shipment?', a: 'You do. MPI charges by the number of items inspected, and may bill you directly or through your mover. Treatment is extra. Ask whether your quote includes either.' },
     { q: 'Can I ship outdoor furniture to New Zealand?', a: 'Yes, clean and dry. Wicker and untreated timber pieces are the ones most likely to be inspected or treated.' }
   ],
   next: [
@@ -373,7 +420,7 @@ export const checklist = {
   description:
     'A moving to New Zealand checklist from six months out to arrival: visas, quotes, biosecurity cleaning, customs documents, packing and delivery.',
   published: PUB,
-  updated: PUB,
+  updated: REVIEWED,
   crumbs: gc({ href: R.checklist, label: 'Checklist' }),
   sections: ['Six months before', 'Three months before', 'One month before', 'The week of the move', 'After you arrive'],
   blocks: [
@@ -387,8 +434,8 @@ export const checklist = {
     {
       type: 'ul',
       items: [
-        'Confirm your visa or residence pathway with Immigration New Zealand. Your status affects the customs concession on your goods.',
-        'Decide broadly what is coming. Long-haul freight is priced by volume, and New Zealand rentals are often furnished.',
+        'Check two dates: that you will hold your visa before your goods land, and that you will have been away for the full 21 months if you have lived in New Zealand before. Miss either and you may [pay duty and GST](/guides/new-zealand-customs-personal-effects/).',
+        'Decide broadly what is coming. Freight is priced by volume, so size matters more than weight. If you plan to rent, ask agents what is included: do not assume furniture, a fridge or a washing machine.',
         'Use the [volume calculator](/tools/moving-volume-calculator/) for a first estimate.',
         'Ask two or three movers for surveys. Compare them with [our quote checklist](/guides/comparing-international-removal-quotes/).'
       ]
@@ -398,9 +445,10 @@ export const checklist = {
       type: 'ul',
       items: [
         'Book the move. From the UK, Europe or North America, the packing date is often ten to twelve weeks before you want your goods.',
+        'Start the [NZCS 218 customs form](https://www.customs.govt.nz/globalassets/documents/nzcs-forms/nzcs-218-bring-personal-household-items-new-zealand.pdf) and MPI\'s supplementary declaration.',
         'Decide on air freight for essentials — see [sea against air](/guides/sea-vs-air-freight-to-new-zealand/).',
         'Get vet advice early if you are relocating pets; MPI import requirements for animals take months and are handled by specialist pet shippers.',
-        'Check whether a vehicle is worth shipping, including NZ compliance costs.'
+        'Decide on the car. You need a year\'s ownership for the customs concession, and most left-hand-drive cars under 20 years old cannot be registered at all.'
       ]
     },
     { type: 'h2', text: 'One month before' },
@@ -409,7 +457,7 @@ export const checklist = {
       items: [
         'Clean everything that has been outdoors: tools, bikes, boots, camping and sports gear, outdoor furniture. Let it dry. See the [biosecurity guide](/guides/new-zealand-biosecurity-what-you-cannot-bring/).',
         'Use up or give away food, plants and garden chemicals — none of it should be packed.',
-        'Gather documents: passport, visa, proof of address history, and anything showing how long you have owned high-value items.',
+        'Gather documents: passports for every adult, visas, and receipts showing when you bought expensive items. If you do not qualify for the concession, proof of age cuts the bill by up to half.',
         'Sell or donate what is not coming. It is cheaper than shipping it to sell in New Zealand.'
       ]
     },
@@ -418,16 +466,17 @@ export const checklist = {
       type: 'ul',
       items: [
         'Set aside what travels with you — passports, documents, medicines, valuables — somewhere the packers will not touch.',
-        'Walk the house with the crew leader and check the inventory before you sign it. NZ Customs and MPI both work from it.',
-        'Keep a copy of the inventory and the shipping documents with you.'
+        'Check the inventory before you sign it. NZ Customs and MPI both work from it, so "misc. garage" is worth rewriting as a proper list.',
+        'Keep a copy of the inventory and the shipping documents with you.',
+        'Write down every country you visited in the last two months. The customs form asks.'
       ]
     },
     { type: 'h2', text: 'After you arrive' },
     {
       type: 'ul',
       items: [
-        'Send your mover a copy of your passport arrival details as soon as you land; clearance usually waits for it.',
-        'Sign the customs declaration and answer any MPI queries promptly.',
+        'Send your completed form NZCS 218 and supporting documents if you have not already. Customs will not start until it has everything.',
+        'Answer Customs and MPI queries the same day. If there is something to pay, the goods are released only once it is paid.',
         'Confirm the delivery address and access — steps, driveway, parking — or arrange storage until you have a home.'
       ]
     }
@@ -449,9 +498,9 @@ export const compareQuotes = {
   description:
     'How to compare removal quotes for a move to New Zealand: volume, door-to-door scope, and the charges most often missing, from MPI inspection to insurance.',
   published: PUB,
-  updated: PUB,
+  updated: REVIEWED,
   crumbs: gc({ href: R.compareQuotes, label: 'Comparing quotes' }),
-  sections: ['Line up four things first', 'The charges most often left out', 'Red flags', 'Questions to ask in writing'],
+  sections: ['Line up four things first', 'The charges most often left out', 'Red flags', 'Questions to ask in writing', 'Why volume decides which quote is cheaper'],
   blocks: [
     {
       type: 'answer',
@@ -476,7 +525,7 @@ export const compareQuotes = {
       items: [
         '**New Zealand destination charges** — port and depot handling, devanning, delivery. The largest and most common omission.',
         '**Customs clearance and broker fees** in New Zealand.',
-        '**MPI inspection and any cleaning or treatment.** Ask whether inspection attendance is included and how treatment is charged.',
+        '**MPI inspection.** Sea containers are always inspected, and MPI charges by the number of items it checks. A quote that calls this "if required" has left out a cost you will pay.',
         '**Marine transit insurance.** Rarely included as standard; carrier liability is nowhere near replacement value.',
         '**Long carry, stairs and shuttle vehicles** — common at New Zealand hillside homes.',
         '**Crating** for glass, marble, artwork and pianos, built to the ISPM 15 standard.',
@@ -497,7 +546,24 @@ export const compareQuotes = {
     { type: 'h2', text: 'Questions to ask in writing' },
     {
       type: 'p',
-      text: 'Is this door to door? Which New Zealand port and depot? What volume is it based on? Which of the eight charges above are included? What happens to the price if MPI inspects? Get the answers in an email, not a phone call.'
+      text: 'Copy these into an email to every mover, so the answers line up:'
+    },
+    {
+      type: 'ol',
+      items: [
+        'How many cubic metres is this price based on, and was it surveyed or estimated?',
+        'Is it to my door, and which floor or how many steps does that assume?',
+        'Which New Zealand port will it land at, and is the road leg from there included?',
+        'Does it include customs clearance, the Goods Levy and MPI inspection fees?',
+        'What happens to the price if the measured volume is 10% higher or lower?',
+        'How long can my goods wait in New Zealand before storage is charged, and at what rate?',
+        'What is the insurance excess, and are boxes I pack myself covered?'
+      ]
+    },
+    { type: 'h2', text: 'Why volume decides which quote is cheaper' },
+    {
+      type: 'p',
+      text: 'Suppose one mover quotes for 18 m³ and another for 22 m³. If your home really measures 22, the first price will rise by more than a fifth when the crew arrives. If it measures 18, the second mover has charged you for four cubic metres of air. Until both use the same figure, you cannot tell which is cheaper. Work out your own number first and ask both to price it.'
     }
   ],
   next: [

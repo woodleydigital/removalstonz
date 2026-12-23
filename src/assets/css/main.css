@@ -700,3 +700,17 @@ legend { padding: 0; }
   /* The endorsement drops here only; the footer always carries it. */
   .site-header .brand-name small { display: none; }
 }
+
+/* ---------- Tables on phones ---------- */
+@media (max-width: 599px) {
+  .table--compact { min-width: 0; font-size: .88rem; }
+  .table--compact th, .table--compact td { padding: .55rem .4rem; }
+  /* Wordy tables become one block per row, each cell labelled. */
+  .table--stack { min-width: 0; }
+  .table--stack thead { position: absolute; left: -9999px; }
+  .table--stack, .table--stack tbody, .table--stack tr, .table--stack th, .table--stack td, .table--stack caption { display: block; }
+  .table--stack tbody th { border-bottom: 0; font-size: 1.05rem; padding-bottom: .2rem; }
+  .table--stack td { border-bottom: 0; padding-block: .3rem .6rem; }
+  .table--stack tr { border-bottom: 1px solid var(--line); padding-block: .4rem; }
+  .table--stack td::before { content: attr(data-label); display: block; font-size: .72rem; font-weight: 700; letter-spacing: .06em; color: var(--teal-hover); }
+}

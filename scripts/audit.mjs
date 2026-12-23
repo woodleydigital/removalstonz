@@ -200,8 +200,6 @@ async function audit() {
 
     if (isIndexable && words < 300) {
       fail(path, 'thin-content', `Only ${words} words of main content`);
-    } else if (isIndexable && words < 500) {
-      warn(path, 'content-depth', `${words} words — check this page earns its route`);
     }
 
     /* --- 4. Structured data must parse and match visible content ------- */
@@ -377,6 +375,16 @@ async function audit() {
       }
     }
 
+    // Substance, not length: count only sentences found on no other page
+    // (section 11b), and never let known-wrong advice back in.
+    doc.sentences = body.split(/(?<=[.!?])\s+/).filter((x) => x.split(' ').length > 5);
+    const wrongAdvice = [
+      [/(not|only) clear[^.]{0,60}(until|after) you (have arrived|are in)/i, 'goods may arrive up to six months early with Customs consent (Concession 80)'],
+      [/(homes|rentals)[^.]{0,20}(often|usually)[^.]{0,12} furnished/i, 'unverified claim about furnished rentals']
+    ];
+    for (const [re, why] of wrongAdvice) if (re.test(body)) fail(path, 'wrong-advice', why);
+    if (ld && /"text":"[^"]*(\]\(|\*\*)/.test(ld)) fail(path, 'schema', 'FAQ schema contains raw markdown');
+
     // High-stakes pages must name their authority and carry a review date.
     const highStakes = {
       '/guides/new-zealand-customs-personal-effects/': 'New Zealand Customs Service',
@@ -386,6 +394,9 @@ async function audit() {
       if (!body.includes(highStakes[path])) {
         fail(path, 'evidence', `High-stakes page does not name the responsible authority (${highStakes[path]})`);
       }
+      if (!/id="sources-and-how-we-checked-this"/.test(html)) fail(path, 'evidence', 'High-stakes page lists no sources');
+      const age = (Date.now() - Date.parse(page.updated)) / 864e5;
+      if (age > 180) warn(path, 'freshness', `Rules last checked ${Math.round(age)} days ago — re-read the sources`);
       if (!/Last reviewed/.test(html)) {
         fail(path, 'freshness', 'High-stakes page has no visible review date');
       }
@@ -440,6 +451,16 @@ async function audit() {
         warn(indexable[j].path, 'content-overlap', `${(sim * 100).toFixed(0)}% overlap with ${indexable[i].path}`);
       }
     }
+  }
+
+  // 11b. Own substance: words in sentences that appear on no other page.
+  // Functional pages are short by design and are listed here explicitly.
+  const functional = new Set(['/contact/', '/legal/', '/guides/', '/uk/services/']);
+  const seenOn = new Map();
+  for (const d of indexable) for (const x of new Set(d.sentences)) seenOn.set(x, (seenOn.get(x) || 0) + 1);
+  for (const d of indexable) {
+    const own = d.sentences.filter((x) => seenOn.get(x) === 1).reduce((n, x) => n + x.split(' ').length, 0);
+    if (!functional.has(d.path) && own < 300) fail(d.path, 'thin-content', `Only ${own} words found nowhere else on the site`);
   }
 
   /* --- 12. Link graph: broken links and orphan pages ------------------ */

@@ -16,7 +16,7 @@
  *     cost   ─┼─ hreflang clusters across all five markets
  *     times  ─┘
  *     get-a-quote/  (noindex, never in a cluster)
- *     UK only: services/*, collection-areas/
+ *     UK only: services/*
  */
 
 import { chooser, volumeCalculator, getAQuote, about, contact, legal } from './global.js';
@@ -24,7 +24,7 @@ import { destinationsHub, auckland, wellington, christchurch, tauranga, hamilton
 import { guidesHub, customs, biosecurity, seaVsAir, checklist, compareQuotes } from './guides.js';
 import {
   ukHome, ukServices, ukHousehold, ukPartLoad, ukFurniture, ukContainer, ukBaggage,
-  ukCost, ukTimes, ukCollection
+  ukCost, ukTimes
 } from './uk.js';
 import { MARKET_PAGES } from './markets-other.js';
 import { makeQuotePage } from './quotes.js';
@@ -37,7 +37,7 @@ export const PAGES = [
 
   // UK — primary market
   ukHome, ukServices, ukHousehold, ukPartLoad, ukFurniture, ukContainer, ukBaggage,
-  ukCost, ukTimes, ukCollection,
+  ukCost, ukTimes,
 
   // US, Australia, Canada, Europe
   ...MARKET_PAGES,

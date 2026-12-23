@@ -19,6 +19,7 @@ const DEST = { href: R.destinations, label: 'Destinations' };
 const dc = (item) => c(DEST, item);
 
 const PUB = '2026-09-28';
+const REVIEWED = '2026-12-23';
 
 const next = (...extra) => [
   ...extra,
@@ -73,7 +74,7 @@ export const destinationsHub = {
         ['Arrival port', 'Yes', 'Auckland, Tauranga, Wellington, Lyttelton or Port Chalmers, depending on the sailing'],
         ['Inland delivery', 'Significantly', 'A Queenstown or rural delivery is a long road leg from any port'],
         ['Customs process', 'No', 'NZ Customs applies the same rules at every port'],
-        ['Biosecurity inspection', 'No', 'MPI rules are national; inspection depends on your goods, not your city'],
+        ['Biosecurity inspection', 'No', 'MPI rules are national; sea containers are inspected wherever they land'],
         ['Access at the door', 'By house, not by city', 'Steep sections, long driveways and apartment lifts drive delivery cost'],
         ['Storage on arrival', 'Somewhat', 'Most useful in Auckland and Queenstown, where finding a rental can take time']
       ]
@@ -102,7 +103,7 @@ export const auckland = {
   description:
     'Removals to Auckland from overseas: arrival via Ports of Auckland or Tauranga, delivery across the isthmus, apartment and villa access, and storage on arrival.',
   published: PUB,
-  updated: PUB,
+  updated: REVIEWED,
   crumbs: dc({ href: R.auckland, label: 'Auckland' }),
   service: {
     name: 'International removals to Auckland',
@@ -117,6 +118,15 @@ export const auckland = {
       paragraphs: [
         'Your shipment will arrive either at the Ports of Auckland on the city waterfront or at Tauranga, two hundred kilometres south-east, and travel on to Auckland by rail or road. Which one depends on the shipping line, not on you, and it changes the arrival date by days rather than weeks.',
         'Once cleared, delivery is by truck across the region — from the North Shore and Hibiscus Coast to Manukau, Papakura and the western suburbs. The bigger variables are traffic, the property, and whether you have somewhere to live yet.'
+      ]
+    },
+    {
+      type: 'facts',
+      items: [
+        { k: 'Nearest port', v: 'Ports of Auckland, in the city' },
+        { k: 'If it lands elsewhere', v: 'Tauranga, about 200 km by road or rail' },
+        { k: 'Usual access problem', v: 'Narrow villa streets inland, steep driveways on the North Shore, lift bookings in the CBD' },
+        { k: 'Ask your mover', v: 'Is the leg from Tauranga included if the ship calls there first?' }
       ]
     },
     { type: 'h2', text: 'How shipments reach Auckland' },
@@ -150,7 +160,7 @@ export const auckland = {
   ],
   faqs: [
     { q: 'How long after the ship arrives will my things be delivered in Auckland?', a: 'Typically one to three weeks for a shared container, covering unloading, customs and MPI clearance and booking the delivery. A full container of your own is usually quicker.' },
-    { q: 'Will my shipment be inspected by MPI in Auckland?', a: 'Possibly. MPI decides based on the inventory and your goods, not the city. Clean outdoor items and an accurate inventory make inspection quicker if it is called.' }
+    { q: 'Will my shipment be inspected by MPI in Auckland?', a: 'If it comes by sea in a container, yes: MPI inspects those as a rule, in every city. Clean outdoor items and an accurate inventory keep it quick.' }
   ],
   next: next({ href: R.hamilton, label: 'Removals to Hamilton', why: 'If you are looking just south of Auckland.' })
 };
@@ -165,7 +175,7 @@ export const wellington = {
   description:
     'Removals to Wellington from overseas: arrival at CentrePort, delivery to hillside homes and apartments, steep access, and the Hutt Valley and Kāpiti.',
   published: PUB,
-  updated: PUB,
+  updated: REVIEWED,
   crumbs: dc({ href: R.wellington, label: 'Wellington' }),
   service: {
     name: 'International removals to Wellington',
@@ -180,6 +190,15 @@ export const wellington = {
       paragraphs: [
         'Shipments for Wellington arrive either at CentrePort, beside the city centre, or at Auckland or Tauranga and come south by road or rail. Direct calls at Wellington are less frequent than at the northern ports, so the route depends on your sailing.',
         'The harder part of a Wellington move is usually the final few metres. Many houses in Kelburn, Northland, Brooklyn, Khandallah and the eastern suburbs sit above or below the road, reached by steps, a steep path or a private lane. That is the first thing we ask about.'
+      ]
+    },
+    {
+      type: 'facts',
+      items: [
+        { k: 'Nearest port', v: 'CentrePort, beside the city centre' },
+        { k: 'If it lands elsewhere', v: 'Auckland is about 640 km by road' },
+        { k: 'Usual access problem', v: 'Steps between the road and the front door' },
+        { k: 'Ask your mover', v: 'How many steps is the price based on?' }
       ]
     },
     { type: 'h2', text: 'How shipments reach Wellington' },
@@ -230,7 +249,7 @@ export const christchurch = {
   description:
     'Removals to Christchurch from overseas: arrival at Lyttelton, delivery across Christchurch and Canterbury, and onward delivery to the rest of the South Island.',
   published: PUB,
-  updated: PUB,
+  updated: REVIEWED,
   crumbs: dc({ href: R.christchurch, label: 'Christchurch' }),
   service: {
     name: 'International removals to Christchurch',
@@ -245,6 +264,15 @@ export const christchurch = {
       paragraphs: [
         'Christchurch is served by Lyttelton, a deep-water port on the other side of the Port Hills, linked to the city by road tunnel. Direct sailings to Lyttelton avoid the long road and ferry journey from the North Island, which is why we book them wherever the schedule allows.',
         'Delivery in the city itself is among the most straightforward in New Zealand: the plains are flat, much of the housing was rebuilt after the earthquakes, and most streets take a removal truck. The hill suburbs are the exception.'
+      ]
+    },
+    {
+      type: 'facts',
+      items: [
+        { k: 'Nearest port', v: 'Lyttelton, about 12 km through the road tunnel' },
+        { k: 'If it lands elsewhere', v: 'A North Island arrival adds a long drive and the Cook Strait crossing' },
+        { k: 'Usual access problem', v: 'Few on the flat; steep driveways on the Port Hills' },
+        { k: 'Ask your mover', v: 'Will it land at Lyttelton, or come south from Auckland?' }
       ]
     },
     { type: 'h2', text: 'How shipments reach Christchurch' },
@@ -289,7 +317,7 @@ export const tauranga = {
   description:
     'Removals to Tauranga and the Bay of Plenty from overseas: arrival at the Port of Tauranga, delivery to Mount Maunganui, Papamoa and the Western Bay.',
   published: PUB,
-  updated: PUB,
+  updated: REVIEWED,
   crumbs: dc({ href: R.tauranga, label: 'Tauranga' }),
   service: {
     name: 'International removals to Tauranga',
@@ -304,6 +332,15 @@ export const tauranga = {
       paragraphs: [
         'The Port of Tauranga at Mount Maunganui handles more containers than any other port in New Zealand, and many international sailings call there first. For a move to Tauranga that means the shortest possible final leg — your goods can be delivered a day or two after clearance.',
         'The Bay of Plenty is one of the fastest-growing parts of the country, popular with families and with people retiring from overseas, and its newer subdivisions generally have good truck access.'
+      ]
+    },
+    {
+      type: 'facts',
+      items: [
+        { k: 'Nearest port', v: 'Port of Tauranga, at Mount Maunganui' },
+        { k: 'If it lands elsewhere', v: 'Auckland is about 200 km by road' },
+        { k: 'Usual access problem', v: 'Apartment lifts at the Mount; holiday traffic from Christmas to late January' },
+        { k: 'Ask your mover', v: 'Can the goods be cleared here, not trucked to Auckland and back?' }
       ]
     },
     { type: 'h2', text: 'Why Tauranga is well placed' },
@@ -352,7 +389,7 @@ export const hamilton = {
   description:
     'Removals to Hamilton and the Waikato from overseas: arrival at Auckland or Tauranga, delivery across Hamilton, Cambridge, Te Awamutu and rural Waikato.',
   published: PUB,
-  updated: PUB,
+  updated: REVIEWED,
   crumbs: dc({ href: R.hamilton, label: 'Hamilton' }),
   service: {
     name: 'International removals to Hamilton',
@@ -367,6 +404,15 @@ export const hamilton = {
       paragraphs: [
         'There is no port in Hamilton, but there are two within easy reach: Auckland to the north and Tauranga to the east. Your shipment arrives at whichever one the sailing calls at, is cleared by NZ Customs and MPI there, and comes to Hamilton by road — usually a couple of hours\' drive.',
         'For most moves that road leg is a small part of the price. What matters more in the Waikato is the property itself, because a lot of people moving here are moving to lifestyle blocks and farms rather than suburban streets.'
+      ]
+    },
+    {
+      type: 'facts',
+      items: [
+        { k: 'Nearest ports', v: 'Tauranga, about 105 km; Auckland, about 125 km' },
+        { k: 'Coastal leg', v: 'Always needed: Hamilton is inland' },
+        { k: 'Usual access problem', v: 'Rural gates, gravel drives and bridge weight limits' },
+        { k: 'Ask your mover', v: 'Does the price stop at the port or at my gate?' }
       ]
     },
     { type: 'h2', text: 'Two ports, one short drive' },
@@ -407,7 +453,7 @@ export const queenstown = {
   description:
     'Removals to Queenstown and Central Otago from overseas: arrival via Port Chalmers or Lyttelton, the road leg inland, alpine access and winter deliveries.',
   published: PUB,
-  updated: PUB,
+  updated: REVIEWED,
   crumbs: dc({ href: R.queenstown, label: 'Queenstown' }),
   service: {
     name: 'International removals to Queenstown',
@@ -422,6 +468,15 @@ export const queenstown = {
       paragraphs: [
         'Queenstown shipments usually arrive at Port Chalmers near Dunedin or at Lyttelton near Christchurch, are cleared there, and travel inland by road — several hours from either. That road leg is a real part of the cost, and a quote that stops at the port is not a Queenstown quote.',
         'Once here, many homes are on steep sites with views, long private driveways and limited turning space. Both facts make a Queenstown survey more detailed than most.'
+      ]
+    },
+    {
+      type: 'facts',
+      items: [
+        { k: 'Nearest port', v: 'Port Chalmers near Dunedin, about 290 km by road' },
+        { k: 'If it lands elsewhere', v: 'Lyttelton is about 490 km by road' },
+        { k: 'Usual access problem', v: 'Steep, tight driveways, and ice from June to September' },
+        { k: 'Ask your mover', v: 'What size truck does the price assume at my address?' }
       ]
     },
     { type: 'h2', text: 'How shipments reach Queenstown' },

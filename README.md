@@ -48,7 +48,7 @@ The full pre-launch list is [`docs/CONTENT-VERIFICATION.md`](docs/CONTENT-VERIFI
 | `/europe/` | Ireland and continental Europe | `en` / `en-IE`, `en-NL`, `en-DE`, `en-FR` … (16 codes) |
 
 Each market has its own home, cost page, shipping-times page and quote page;
-the UK also has five service pages and a collection-areas page. Everything
+the UK also has five service pages. Everything
 about the New Zealand end — six destination cities, customs, biosecurity,
 guides and the volume calculator — is written once at the root and shared.
 
@@ -77,7 +77,7 @@ src/
     pages/
       index.js         THE ROUTE MAP — every route, market, template and cluster
       global.js        Chooser, calculator, about, contact, legal, quote, thank-you
-      uk.js            UK market: home, 5 services, cost, times, collection areas
+      uk.js            UK market: home, 5 services, cost, times
       us.js au.js ca.js europe.js   Other markets: home, cost, times
       quotes.js        Generated per-market "plan your move" pages (noindex)
       destinations.js  Shared: NZ destinations hub and six cities
@@ -130,9 +130,9 @@ plus the international checks:
 - noindexed pages carry no hreflang
 - sitemap alternates match the page `<head>` exactly
 
-Current state: **48 documents, 40 indexable, 0 critical failures.** Three
-warnings flag About, Contact and Legal as short (under 500 words), which is
-expected for those pages.
+Current state: **46 documents, 39 indexable, 0 critical failures.** Every
+non-functional page must carry at least 300 words found nowhere else on the
+site; length alone is not a target.
 
 ---
 

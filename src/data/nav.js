@@ -73,8 +73,7 @@ export function footerNavFor(marketKey) {
         { href: R.uk.furniture, label: 'Furniture removals' },
         { href: R.uk.container, label: 'Container shipping' },
         { href: R.uk.baggage, label: 'Excess baggage' },
-        { href: R.uk.cost, label: 'What it costs' },
-        { href: R.uk.collection, label: 'UK collection areas' }
+        { href: R.uk.cost, label: 'What it costs' }
       ]
     };
   } else {

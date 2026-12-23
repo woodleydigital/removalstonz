@@ -14,7 +14,7 @@
  *   overseas removals to new zealand (70) .................... /uk/
  *
  * The home, cost and shipping-time pages are hreflang equivalents of the other
- * markets' pages. Service pages and collection areas are UK-only (no cluster).
+ * markets' pages. Service pages are UK-only (no cluster).
  */
 
 import { R } from '../routes.js';
@@ -26,6 +26,7 @@ const c = (...items) => [HOME, UK, ...items];
 const SERVICES = { href: U.services, label: 'Services' };
 const sc = (item) => c(SERVICES, item);
 const PUB = '2026-09-28';
+const REVIEWED = '2026-12-23';
 
 const UK_AREAS = ['United Kingdom', 'New Zealand'];
 
@@ -43,7 +44,7 @@ export const ukHome = {
   description:
     'UK to New Zealand removals: household moves, part loads and containers from anywhere in the UK, packed for NZ biosecurity and delivered door to door.',
   published: PUB,
-  updated: PUB,
+  updated: REVIEWED,
   crumbs: [HOME, UK],
   heroCta: { href: U.cost, label: 'See what it costs' },
   heroTrust: [
@@ -95,7 +96,6 @@ export const ukHome = {
         { href: U.furniture, title: 'Furniture removals', body: 'Individual pieces, antiques and heirlooms, crated where they need it.', cta: 'Furniture removals' },
         { href: U.container, title: 'Container shipping', body: 'Your own 20ft or 40ft container — the fastest and cheapest per cubic metre for larger homes and cars.', cta: 'Containers' },
         { href: U.baggage, title: 'Excess baggage', body: 'Boxes and suitcases only, for students, working holidays and light movers.', cta: 'Excess baggage' },
-        { href: U.collection, title: 'UK collection areas', body: 'Where we collect from, and how your location affects dates.', cta: 'Collection areas' }
       ]
     },
     { type: 'journey', heading: 'Where the weeks actually go', intro: 'Proportions of a typical UK to New Zealand part load, using the midpoint of each planning range.' },
@@ -106,7 +106,7 @@ export const ukHome = {
     },
     {
       type: 'p',
-      text: 'So we deal with biosecurity at the start, not the end. At survey we go through the shed, the garage and the garden with you and tell you what is worth cleaning and shipping and what is cheaper to sell and replace. The packers keep outdoor items together and list them clearly, so if MPI wants to look, it takes minutes rather than days.'
+      text: 'So we deal with biosecurity at the start, not the end. At survey we go through the shed, the garage and the garden with you and tell you what is worth cleaning and shipping and what is cheaper to sell and replace. Outdoor items are packed together and listed clearly, because MPI inspects sea containers and charges by the number of items it checks.'
     },
     {
       type: 'steps',
@@ -122,7 +122,7 @@ export const ukHome = {
     {
       type: 'ul',
       items: [
-        '**You probably ship less than you think.** Furniture is expensive to send twelve thousand miles, UK appliances need adapting to New Zealand plugs, and many NZ rentals are furnished. The cheapest cubic metre is the one you sell before you go.',
+        '**You probably ship less than you think.** A three-seat sofa takes 1.4 m³ and a king-size bed 1.75 m³, so two pieces can outweigh twenty boxes on the bill. But check what your New Zealand home includes before you sell: do not assume a rental comes furnished.',
         '**A cheap groupage rate can be a slow move.** A shared container waits to fill. That is fine if you plan for it, and infuriating if you were told "eight weeks" by someone quoting port to port.',
         '**New Zealand destination charges are where quotes stop being comparable.** Depot handling, clearance, MPI inspection and delivery are real costs. A quote that leaves them out is incomplete, not cheaper.'
       ]
@@ -138,7 +138,7 @@ export const ukHome = {
   faqs: [
     { q: 'How much does it cost to move to New Zealand from the UK?', a: 'It depends on volume far more than anything else: a part load of boxes and a few pieces of furniture is a different proposition from a full 40ft container. The [UK cost guide](/uk/cost-of-moving-to-new-zealand-from-uk/) sets out how pricing is built and what each size of move involves.' },
     { q: 'How long does shipping from the UK to New Zealand take?', a: 'Plan on ten to sixteen weeks door to door by sea and one to three weeks by air. The [shipping times guide](/uk/shipping-times-uk-to-new-zealand/) shows where the weeks go.' },
-    { q: 'Do you collect from anywhere in the UK?', a: 'Yes — England, Scotland and Wales, with Northern Ireland on request. See [UK collection areas](/uk/collection-areas/).' },
+    { q: 'Do you collect from anywhere in the UK?', a: 'Yes — England, Scotland and Wales, with Northern Ireland on request.' },
     { q: 'Can I take my garden furniture and tools?', a: 'Yes, if they are completely clean. New Zealand biosecurity is strict about soil and plant matter. Read [what you cannot bring](/guides/new-zealand-biosecurity-what-you-cannot-bring/) before deciding.' },
     { q: 'Will I pay tax on my belongings in New Zealand?', a: 'Usually not, if you are emigrating or returning home and your goods are used personal effects. New goods can attract GST. The [customs guide](/guides/new-zealand-customs-personal-effects/) explains the concession.' }
   ],
@@ -222,7 +222,7 @@ export const ukHousehold = {
   description:
     'House and household removals from the UK to New Zealand: full export packing, a biosecurity-aware inventory, sea freight and delivery to your new home.',
   published: PUB,
-  updated: PUB,
+  updated: REVIEWED,
   crumbs: sc({ href: U.household, label: 'Household removals' }),
   service: {
     name: 'Household removals from the UK to New Zealand',
@@ -274,7 +274,7 @@ export const ukHousehold = {
       items: [
         '**Large appliances.** UK washing machines, fridges and dryers work on New Zealand\'s power supply but need the plugs changing, and they take up a lot of container space. Many people sell them.',
         '**The shed and garden.** Everything must be cleaned spotless for MPI. For a mower that is ten years old, it is rarely worth it.',
-        '**Furniture that suits a British house.** New Zealand homes are often open-plan and single-storey. A tall dresser or a heavy wardrobe may not fit the house you move into.'
+        '**Furniture that suits a British house.** A large wardrobe or a corner sofa may not get up the steps or through the door. Measure your biggest pieces, and compare them once you have a floor plan.'
       ]
     },
     { type: 'h2', text: 'Timing a family move' },
@@ -285,7 +285,7 @@ export const ukHousehold = {
   ],
   faqs: [
     { q: 'How much does a three-bedroom house cost to move to New Zealand?', a: 'A typical three-bedroom UK house is 25–35 m³, which sits at the point where a 20ft container competes with a part load. The [cost guide](/uk/cost-of-moving-to-new-zealand-from-uk/) explains how to compare the two.' },
-    { q: 'Do I need to be in New Zealand when my goods arrive?', a: 'Yes, in practice. Clearance normally needs evidence that you have arrived. If your goods might arrive first, we plan a short period of storage.' },
+    { q: 'Do I need to be in New Zealand when my goods arrive?', a: 'No, but you must already hold your visa when they land, and if they arrive before you, a Customs officer has to agree to apply the duty-free concession. From the UK the goods normally arrive after you. See the [customs guide](/guides/new-zealand-customs-personal-effects/).' },
     { q: 'Can you pack just some of it?', a: 'Yes. Many families pack books and clothes themselves and leave fragile and bulky items to the crew. Cartons you pack are listed as "packed by owner", which matters for insurance.' }
   ],
   next: [
@@ -380,7 +380,7 @@ export const ukFurniture = {
   description:
     'Furniture removals from the UK to New Zealand: single items, antiques, pianos and art, export wrapping and crating, and New Zealand biosecurity for wood.',
   published: PUB,
-  updated: PUB,
+  updated: REVIEWED,
   crumbs: sc({ href: U.furniture, label: 'Furniture removals' }),
   service: {
     name: 'Furniture removals from the UK to New Zealand',
@@ -402,6 +402,15 @@ export const ukFurniture = {
       type: 'p',
       text: 'Flat-pack and mass-produced furniture is almost never worth shipping to New Zealand; the freight often costs more than replacing it. Solid-wood pieces, antiques, family heirlooms and good-quality upholstered furniture usually are, both because they are expensive to replace and because they cannot be.'
     },
+    {
+      type: 'worked',
+      caption: 'Five pieces people often want to keep',
+      items: [['dining-room-sideboard', 1], ['dining-room-dining-table', 1], ['dining-room-dining-chair', 6], ['living-room-piano', 1], ['living-room-blanket-box-or-chest', 1]]
+    },
+    {
+      type: 'p',
+      text: 'Six dining chairs take more space than the table they sit around. If you are choosing, price the set with and without them.'
+    },
     { type: 'h2', text: 'Packing and crating' },
     {
       type: 'table',
@@ -419,7 +428,7 @@ export const ukFurniture = {
     { type: 'h2', text: 'Biosecurity and wooden furniture' },
     {
       type: 'p',
-      text: 'MPI looks closely at wood. Finished, varnished furniture is rarely a problem, but pieces with bark, raw or unfinished timber, woodworm holes or dust ("frass") will be inspected and may be treated. Wicker, rattan and cane furniture is also checked. Crates themselves must meet the ISPM 15 standard for wood packaging — heat-treated and stamped — which every export crate we build does.'
+      text: 'MPI looks closely at wood. Finished, varnished furniture is rarely a problem, but pieces with bark, raw or unfinished timber, woodworm holes or dust ("frass") will be inspected and may be treated. Wicker, rattan and cane furniture is also checked. Crates themselves must meet the ISPM 15 standard for wood packaging: heat-treated and stamped. Ask to see the stamp.'
     },
     { type: 'h2', text: 'Antiques and CITES' },
     {
@@ -449,7 +458,7 @@ export const ukContainer = {
   description:
     'Shipping a 20ft or 40ft container from the UK to New Zealand for household goods and cars: capacity, loading, timings and when it beats a part load.',
   published: PUB,
-  updated: PUB,
+  updated: REVIEWED,
   crumbs: sc({ href: U.container, label: 'Container shipping' }),
   service: {
     name: 'Full container load removals from the UK to New Zealand',
@@ -485,7 +494,15 @@ export const ukContainer = {
     { type: 'h2', text: 'Shipping a car in your container' },
     {
       type: 'p',
-      text: 'A car goes in first, secured and chocked, with household goods loaded around it. Before it goes, the underbody, wheel arches and interior must be professionally cleaned for MPI. In New Zealand it will need entry certification and compliance through NZ Transport Agency Waka Kotahi, and it may attract duty and GST depending on your status and how long you have owned it. Right-hand-drive UK cars suit New Zealand roads, which helps.'
+      text: 'A car goes in first, secured, with household goods loaded around it. UK cars are right-hand drive, which avoids New Zealand\'s restrictions on left-hand drive. Three things to check before you commit:'
+    },
+    {
+      type: 'ul',
+      items: [
+        '**Duty and GST.** The concession needs you to have owned and used the car for a year before you leave, on top of the [visa and 21-month tests](/guides/new-zealand-customs-personal-effects/). Sell it within two years and you repay what you were let off.',
+        '**Standards.** It must have evidence of meeting approved emissions standards, and pass a border inspection and entry certification. Signs of rust repair or underseal send it to a repair certifier, which matters for older UK cars. See [NZTA\'s guide](https://www.nzta.govt.nz/vehicles/importing-a-vehicle).',
+        '**Biosecurity.** Have the underside, wheel arches and interior professionally cleaned.'
+      ]
     },
     { type: 'h2', text: 'When a part load is still better' },
     {
@@ -515,7 +532,7 @@ export const ukBaggage = {
   description:
     'Excess baggage and boxes from the UK to New Zealand by sea or air: collection, what to pack, biosecurity, and when it beats a part load.',
   published: PUB,
-  updated: PUB,
+  updated: REVIEWED,
   crumbs: sc({ href: U.baggage, label: 'Excess baggage' }),
   service: {
     name: 'Excess baggage shipping from the UK to New Zealand',
@@ -529,7 +546,7 @@ export const ukBaggage = {
     {
       type: 'answer',
       paragraphs: [
-        'Excess baggage is unaccompanied baggage: boxes and suitcases collected from your UK address and shipped separately from you, by sea or by air. It is the cheapest way to send a few boxes to New Zealand, and far cheaper than paying an airline for extra bags.',
+        'Excess baggage is unaccompanied baggage: boxes and suitcases collected from your UK address and shipped separately from you, by sea or by air. It suits anyone sending boxes but no furniture. For just one or two bags, check your airline\'s extra-bag price first: it can work out cheaper than a minimum shipping charge, and the bags arrive with you.',
         'By sea, plan on ten to sixteen weeks door to door; by air, one to three. The same NZ Customs and MPI rules apply as to a full household move.'
       ]
     },
@@ -537,8 +554,8 @@ export const ukBaggage = {
     {
       type: 'ul',
       items: [
-        '**Working holiday makers** heading to New Zealand for a year or two.',
-        '**Students** starting at a New Zealand university.',
+        '**Working holiday makers.** Customs accepts a current work visa issued for at least 12 months for duty-free entry; check yours counts.',
+        '**Students.** A student visa does not qualify for the household concession, but Customs lets you bring what you need for your studies, such as books, a desk and a computer.',
         '**People moving light** who are selling their furniture in the UK.',
         '**Families** sending essentials by air ahead of a sea shipment.'
       ]
@@ -563,6 +580,16 @@ export const ukBaggage = {
         'Do not pack food, plants, seeds, soil or anything that has been used outdoors unless it is spotless.',
         'Keep passports, money and valuables with you.'
       ]
+    },
+    { type: 'h2', text: 'How quickly boxes add up' },
+    {
+      type: 'worked',
+      caption: 'A year abroad: boxes and a bike',
+      items: [['main-bedroom-small-carton', 8, 'Small cartons (books, shoes)'], ['main-bedroom-large-carton', 6, 'Large cartons (clothes, bedding)'], ['garage-and-workshop-bicycle', 1, 'Bicycle']]
+    },
+    {
+      type: 'p',
+      text: 'The bike takes more room than eight boxes of books. Leaving out one bulky thing often saves more than leaving out several boxes.'
     },
     { type: 'h2', text: 'When a part load makes more sense' },
     {
@@ -595,7 +622,7 @@ export const ukCost = {
   description:
     'Removals to New Zealand costs from the UK: how quotes are built from volume, part load against container, and the NZ charges commonly left out.',
   published: PUB,
-  updated: PUB,
+  updated: REVIEWED,
   crumbs: c({ href: U.cost, label: 'Cost of moving to New Zealand' }),
   service: {
     name: 'UK to New Zealand removals quotation and cost planning',
@@ -634,6 +661,11 @@ export const ukCost = {
     {
       type: 'p',
       text: 'The [volume calculator](/tools/moving-volume-calculator/) is a full survey inventory — around 190 items, room by room, each with the packed volume and packing method. Count what you are shipping and it gives you the cubic-metre figure the rest of this page depends on.'
+    },
+    {
+      type: 'worked',
+      caption: 'Worked example: a two-bedroom UK flat, leaving the white goods behind',
+      items: [['main-bedroom-bed-king', 1], ['bedroom-2-bed-double', 1], ['main-bedroom-bedside-cabinet', 4], ['main-bedroom-chest-of-drawers', 2], ['living-room-sofa-3-seat', 1], ['living-room-armchair', 1], ['living-room-coffee-table', 1], ['living-room-television', 1], ['living-room-bookcase', 1], ['dining-room-dining-table', 1], ['dining-room-dining-chair', 4], ['study-or-playroom-desk', 1], ['garage-and-workshop-bicycle', 1], ['main-bedroom-small-carton', 20, 'Small cartons'], ['main-bedroom-large-carton', 25, 'Large cartons']]
     },
     { type: 'h2', text: 'What each size of move involves' },
     {
@@ -740,67 +772,5 @@ export const ukTimes = {
     { href: U.cost, label: 'What a UK to New Zealand move costs', why: 'Speed and price are linked.' },
     { href: U.container, label: 'Your own container', why: 'The fastest sea option.' },
     { href: R.checklist, label: 'Moving to New Zealand checklist', why: 'Working back from your flight.' }
-  ]
-};
-
-export const ukCollection = {
-  path: U.collection,
-  market: 'uk',
-  template: 'guide',
-  title: 'UK Collection Areas for Removals to New Zealand',
-  h1: 'Where we collect from in the UK',
-  lede:
-    'We collect from anywhere in mainland Britain, with Northern Ireland on request. Here is what your location actually changes about dates and cost.',
-  description:
-    'UK collection for removals to New Zealand: nationwide coverage, how consolidation works outside the South East, and what your location changes.',
-  published: PUB,
-  updated: PUB,
-  crumbs: c({ href: U.collection, label: 'UK collection areas' }),
-  service: {
-    name: 'UK collection for removals to New Zealand',
-    type: 'Removals collection',
-    description: 'Collection of household goods from addresses throughout the United Kingdom for shipment to New Zealand.',
-    areaServed: ['United Kingdom']
-  },
-  blocks: [
-    {
-      type: 'answer',
-      paragraphs: [
-        'We collect from anywhere in England, Scotland and Wales, and from Northern Ireland on request. Where you live does not decide whether we can move you; it affects the collection date and, a little, the cost.',
-        '**Rather than a page for every town, here is the actual rule:** the further you are from the South East container ports, the more your packing date is scheduled around consolidation runs rather than your preference. Everything else — packing, freight, New Zealand clearance — is identical.'
-      ]
-    },
-    { type: 'h2', text: 'What your location changes' },
-    {
-      type: 'table',
-      caption: 'How UK location affects a move to New Zealand.',
-      head: ['Region', 'Collection', 'Effect on dates', 'Effect on cost'],
-      rows: [
-        ['London and the South East', 'Widest choice of dates', 'Closest to Southampton, Felixstowe and London Gateway', 'Smallest haulage element'],
-        ['Midlands, East and South West', 'Regular', 'Good flexibility', 'Modest haulage element'],
-        ['North of England and Wales', 'Regular', 'Dates scheduled around consolidation runs', 'Haulage to the port'],
-        ['Scotland', 'Regular', 'Scheduled runs; allow more notice for Highlands and Islands', 'Longer haulage; islands priced separately'],
-        ['Northern Ireland', 'On request', 'Via a ferry crossing', 'Ferry and haulage added']
-      ]
-    },
-    { type: 'h2', text: 'Part loads outside the South East' },
-    {
-      type: 'p',
-      text: 'For a part load, your goods are collected and taken to a depot, where they wait with other shipments before being loaded into a New Zealand container at the port. From the North or Scotland that run happens on set dates, so booking early gives you the most choice. For your own container, the container comes to you, wherever you are.'
-    },
-    { type: 'h2', text: 'Access at the UK end' },
-    {
-      type: 'p',
-      text: 'Terraced streets, flats without lifts and town-centre parking restrictions all affect the collection day. We check them at survey, and arrange parking suspensions where a council requires them.'
-    }
-  ],
-  faqs: [
-    { q: 'Do you collect from the Scottish islands?', a: 'Yes, with a ferry leg priced into the quote. Allow extra notice.' },
-    { q: 'Can you collect from two UK addresses?', a: 'Yes — for example a house and a storage unit, or a parent\'s home. Tell us at survey.' }
-  ],
-  next: [
-    { href: U.home, label: 'Removals to New Zealand from the UK', why: 'The overview of the UK service.' },
-    { href: U.times, label: 'How long it takes', why: 'Consolidation is part of the timeline.' },
-    { href: U.partLoad, label: 'Part load removals', why: 'How most smaller UK moves travel.' }
   ]
 };

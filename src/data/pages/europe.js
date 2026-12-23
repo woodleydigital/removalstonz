@@ -20,6 +20,7 @@ const HOME = { href: R.global, label: 'Home' };
 const EU = { href: M.home, label: 'Europe' };
 const c = (...items) => [HOME, EU, ...items];
 const PUB = '2026-09-28';
+const REVIEWED = '2026-12-23';
 const AREAS = ['Ireland', 'Netherlands', 'Belgium', 'Germany', 'France', 'Switzerland', 'New Zealand'];
 
 export const europeHome = {
@@ -36,7 +37,7 @@ export const europeHome = {
   description:
     'Removals to New Zealand from Ireland and continental Europe: collection at your home, shipped via Rotterdam, Antwerp or Hamburg, delivered door to door.',
   published: PUB,
-  updated: PUB,
+  updated: REVIEWED,
   crumbs: [HOME, EU],
   heroCta: { href: M.cost, label: 'See what it costs' },
   heroTrust: [
@@ -91,7 +92,7 @@ export const europeHome = {
       items: [
         '**Appliances generally work.** Continental Europe and New Zealand both run on 230 V, 50 Hz. The plug is different, so you will need adapters or new plugs fitted — but, unlike North American moves, the appliances themselves are usable.',
         '**Beds and linen may not fit.** European mattress sizes (140, 160 or 180 × 200 cm) do not match New Zealand\'s Single, Double, Queen and King. Frames usually ship fine; fitted sheets may not fit.',
-        '**Cars are complicated.** New Zealand drives on the left and restricts left-hand-drive vehicles. Check with NZ Transport Agency Waka Kotahi before shipping one.',
+        '**Leave a left-hand-drive car behind.** Cars under 20 years old with the wheel on the left generally cannot be registered without a [Category A permit](https://www.nzta.govt.nz/vehicles/importing-a-vehicle/2-complying-with-vehicle-standards-and-providing-evidence/importing-a-left-hand-drive-vehicle/category-a-special-interest-left-hand-drive-vehicles). Only 500 are issued a year, and only to New Zealand citizens and residents. Cars from Ireland are right-hand drive, so this does not apply to them.',
         '**Garden and outdoor items need real cleaning.** Goods from many European countries face extra scrutiny during the seasonal brown marmorated stink bug measures, which apply to vehicles and machinery in particular.'
       ]
     },
@@ -133,7 +134,7 @@ export const europeCost = {
   description:
     'Cost of moving to New Zealand from Europe: how quotes are built, collection distance to Rotterdam, Antwerp or Hamburg, part load versus container, charges to check.',
   published: PUB,
-  updated: PUB,
+  updated: REVIEWED,
   crumbs: c({ href: M.cost, label: 'Cost of moving to New Zealand' }),
   service: {
     name: 'Europe to New Zealand removals quotation and cost planning',
@@ -186,6 +187,11 @@ export const europeCost = {
         ['30–67 m³', 'Larger house', '40ft container', '10–13 weeks']
       ]
     },
+    {
+      type: 'worked',
+      caption: 'Worked example: a two-room European apartment, keeping the washing machine',
+      items: [['main-bedroom-bed-super-king', 1, 'Bed, 180 × 200 cm'], ['main-bedroom-bedside-cabinet', 2], ['main-bedroom-chest-of-drawers', 1], ['living-room-sofa-3-seat', 1], ['living-room-television-cabinet', 1], ['living-room-bookcase', 2, 'Bookcases'], ['dining-room-dining-table', 1], ['dining-room-dining-chair', 4, 'Dining chairs'], ['utility-room-washing-machine', 1], ['garage-and-workshop-bicycle', 2, 'Bicycles'], ['main-bedroom-small-carton', 20, 'Small cartons'], ['main-bedroom-large-carton', 18, 'Large cartons']]
+    },
     { type: 'h2', text: 'Export formalities' },
     {
       type: 'p',
@@ -230,7 +236,7 @@ export const europeTimes = {
   description:
     'How long shipping household goods from Europe to New Zealand takes: collection and consolidation, the voyage from Rotterdam or Hamburg, NZ customs and MPI.',
   published: PUB,
-  updated: PUB,
+  updated: REVIEWED,
   crumbs: c({ href: M.times, label: 'Shipping times' }),
   sections: ['The short answer', 'Where the weeks actually go', 'The voyage', 'Seasonal biosecurity measures'],
   blocks: [
@@ -255,12 +261,12 @@ export const europeTimes = {
     { type: 'h2', text: 'Seasonal biosecurity measures' },
     {
       type: 'p',
-      text: 'During the Northern Hemisphere autumn and winter, New Zealand applies extra biosecurity measures for the brown marmorated stink bug to goods — especially vehicles and machinery — from a list of countries that includes much of Europe. That can mean treatment before shipping or on arrival, and extra time. If you are shipping a car, a motorbike or garden machinery between roughly September and April, ask your mover how it will be handled, and check [MPI\'s current requirements](/guides/new-zealand-biosecurity-what-you-cannot-bring/).'
+      text: 'From 1 September to 30 April, New Zealand applies extra biosecurity measures for the brown marmorated stink bug to goods — especially vehicles and machinery — from a list of countries that includes much of Europe. That can mean treatment before shipping or on arrival, and extra time. If you are shipping a car, a motorbike or garden machinery in that window, ask your mover how it will be handled, and check [MPI\'s current requirements](/guides/new-zealand-biosecurity-what-you-cannot-bring/).'
     }
   ],
   faqs: [
     { q: 'What is the fastest way to move from Europe to New Zealand?', a: 'Your own container from a North Sea hub — about ten to thirteen weeks door to door. For a few boxes, air freight is one to three weeks.' },
-    { q: 'Should I arrive in New Zealand before my shipment?', a: 'Yes. NZ Customs generally clears unaccompanied goods only after you have arrived. On this route, your goods will almost always arrive after you anyway.' }
+    { q: 'Should I arrive in New Zealand before my shipment?', a: 'It is simpler. If the goods land first, a Customs officer has to agree to apply the duty-free concession. More important is that your visa is granted before they arrive.' }
   ],
   next: [
     { href: M.cost, label: 'What a move from Europe costs', why: 'The price side of the same decisions.' },

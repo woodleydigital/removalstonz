@@ -50,7 +50,7 @@ Shared New Zealand pages (destinations, customs, biosecurity, guides, the
 calculator) exist once, for everyone. They have no equivalents, so they carry
 no hreflang and use plain `lang="en"`.
 
-UK-only pages — the five service pages and collection areas — have no
+UK-only pages — the five service pages — have no
 equivalents in other markets yet, so they carry no hreflang either. If a US
 service page is added later, give both it and the UK one the same
 `hreflangGroup` and they become a cluster automatically.
